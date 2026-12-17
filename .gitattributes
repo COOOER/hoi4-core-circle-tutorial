@@ -1,0 +1,15 @@
+# 二进制美术资源：不做换行 / 文本转换
+*.dds binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.tga binary
+*.bmp binary
+*.gif binary
+
+# 文本脚本 / 本地化 / 界面：统一以 LF 入库（仅转换 CR/LF，保留 UTF-8 BOM）
+*.txt text eol=lf
+*.yml text eol=lf
+*.gui text eol=lf
+*.gfx text eol=lf
+*.mod text eol=lf

@@ -1,0 +1,433 @@
+@SOV_SECOND_ADVISOR_CONTAINER_POS_Y = 340
+@SOV_SECOND_ADVISOR_CONTAINER_WIDTH = 150
+@SOV_SECOND_ADVISOR_CONTAINER_HEIGHT = 120
+@SOV_SECOND_ADVISOR_TEXT_POS_X = -75
+@SOV_SECOND_ADVISOR_TEXT_POS_Y = 30
+@SOV_SECOND_ADVISOR_FRAME_POS_Y = -11
+@SOV_SECOND_ADVISOR_POS_Y = -28
+@SOV_SECOND_POSTERS_Y = 0
+@SOV_SECOND_TEXT_LEFT_X = 15
+@SOV_SECOND_TEXT_CENTER_X = 170
+@SOV_SECOND_TEXT_RIGHT_X = 315
+@SOV_SECOND_TEXTS_Y = 215
+guiTypes = {
+	containerWindowType = {
+		name = "SOV_second_inner_circle_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 600 height = 550 }
+		clipping = no
+
+		#BACKGROUND
+		background = {
+			name = "SOV_second_background"
+			quadTextureSprite="GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		#BACKGROUND SPOTLIGHT
+		background = {
+			name = "SOV_second_background_spotlight"
+			position = { x=23 y=24 }
+			quadTextureSprite="GFX_spotlight_overlay"
+			alwaystransparent = yes
+		}
+
+		#TITLE
+		instantTextBoxType = {
+			name ="SOV_second_inner_circle_title_name"
+			orientation = center_up
+			position = { x = -280 y = 20 }
+			font = "hoi_36header"
+			# 动态圈名必须用 context_aware_text 直接调脚本本地化函数 [getsovgko]；
+			# 不能写 text = [getsovgko]（text 只认带引号的本地化key，会把 [getsovgko] 当找不到的key，显示成 [GETSOVGKO]）。
+			context_aware_text = [getsovgko]
+			format = center
+			maxWidth = 600
+		}
+
+		#MINIMIZE BUTTON
+		#buttonType = {
+		#	name = "SOV_second_hide_button"
+		#	position = { x = -30 y = 22 }
+		#	quadTextureSprite ="GFX_closebutton"
+		#	buttonFont = "Main_14_black"
+		#	Orientation = "UPPER_RIGHT"
+		#	clicksound = click_close
+		#	pdx_tooltip = "SOV_second_inner_circle_hide_button_tt"
+		#}
+
+
+		#######################
+		### FUHRER PORTRAIT ###
+		#######################
+
+		containerWindowType = {
+			name = "SOV_second_fuhrer_container"
+			orientation = center_up
+			position = { x = -80 y = 60 }
+			size = { width = 200 height = 161 }
+			clipping = no
+
+			containerWindowType = {
+				name = "SOV_second_fuhrer_portrait_container"
+				orientation = center_up
+				position = { x = -62 y = 0 }
+				size = { width = 123 height = 161 }
+				clipping = no
+
+				#PORTRAIT
+				#iconType = {	#圆形立绘xy位置，想用圆形必须将这个组件启用，注释或删除顾问槽组件
+				#	name ="SOV_second_fuhrer_portrait"
+				#	spriteType = "" #"GFX_DEGUI_sailiya"
+				#	orientation = upper_left
+				#	position = { x=2	 y=18 }
+				#	alwaystransparent = yes
+				#}
+
+				#FRAME
+				#iconType = {
+				#	name ="SOV_second_fuhrer_frame"
+				#	spriteType = "GFX_circular_frame_fuhrer" #圆形头像框，想用原版德国圆头像的可以用，若不手动做圆形立绘，那么显示会有问题。
+				#	orientation = center
+				#	position = { x=0	 y=0 }
+				#	centerposition = yes
+				#	context_aware_tooltip = [GetSOVSecondFuhrerDesc]
+				#}
+
+				#圆形领袖组件改顾问槽组件，适合不想做圆形头像的，普通156x210立绘也能用
+				iconType = {
+					name ="SOV_second_fuhrer_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x=0	 y=10 }
+					centerposition = yes
+					context_aware_tooltip = [GetSOVSecondFuhrerDesc]
+				}
+
+				#顾问槽领袖立绘组件
+				iconType = {
+					name ="SOV_second_fuhrer_portrait"
+					spriteType = ""
+					orientation = upper_left
+					position = { x=22	 y=49 }
+					scale = 0.5
+					alwaystransparent = no
+				}
+			}
+
+			#FUHRER NAME BOX
+			iconType = {
+				name ="SOV_second_fuhrer_name_box"
+				spriteType = "GFX_fuhrer_name_ribbon"
+				orientation = center
+				position = { x=0	 y=95 }
+				centerposition = yes
+			}
+
+			#FUHRER NAME
+			instantTextBoxType = {
+				name ="SOV_second_fuhrer_name"
+				orientation = center_down
+				position = { x = -100 y = 0 }
+				font = "hoi_20b" #"hoi_18mbs"
+				context_aware_text = [GetSOVSecondFuhrerName]
+				format = center
+				maxWidth = 200
+				alwaystransparent = yes
+			}
+
+			#TITLE BOX
+			iconType = {
+				name ="SOV_second_fuhrer_title_box"
+				spriteType = "GFX_trait_box_fuhrer"
+				orientation = center
+				position = { x=0	 y=111 }
+				centerposition = yes
+				#context_aware_tooltip = SOV_second_fuhrer_title
+			}
+
+			#FUHRER TITLE
+			instantTextBoxType = {
+				name ="SOV_second_fuhrer_title"
+				orientation = center_down
+				position = { x = -100 y = 20 }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSOVSecondFuhrerTitleName]
+				format = center
+				maxWidth = 200
+				alwaystransparent = yes
+			}
+
+			#FUHRER TRAIT BOX（领袖特质框，tooltip 取特质描述）
+			iconType = {
+				name ="SOV_second_fuhrer_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0 y=140 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondFuhrerTrait]
+			}
+
+			#FUHRER TRAIT NAME（领袖特质名）
+			instantTextBoxType = {
+				name ="SOV_second_fuhrer_trait"
+				orientation = center
+				position = { x = -73 y = 125 }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSOVSecondFuhrerTraitName]
+				#text = "SOV_second_inner_circle_title_text"
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+		}
+
+
+
+		##########################
+		### ASCENDED PORTRAITS ###
+		##########################
+
+		containerWindowType = {
+			name = "SOV_second_ascended_advisor_1_container"
+			orientation = center_up
+			position = { x = -210 y = @SOV_SECOND_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @SOV_SECOND_ADVISOR_CONTAINER_WIDTH height = @SOV_SECOND_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "SOV_second_ascended_advisor_1_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="SOV_second_ascended_advisor_1_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame" #"GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x=0	 y=@SOV_SECOND_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait1]
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="SOV_second_ascended_advisor_1_portrait"
+					spriteType = ""
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#ASCENDED ADVISOR NAME BOX
+			iconType = {
+				name ="SOV_second_ascended_advisor_1_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait1]
+			}
+
+			#ASCENDED ADVISOR NAME
+			instantTextBoxType = {
+				name ="SOV_second_ascended_advisor_1_name"
+				orientation = center_down
+				position = { x = @SOV_SECOND_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "SOV_second_ascended_advisor_1_name_text"
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+
+			#ASCENDED ADVISOR TRAIT BOX
+			iconType = {
+				name ="SOV_second_ascended_advisor_1_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait1]
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="SOV_second_ascended_advisor_1_trait"
+				orientation = center_down
+				position = { x = @SOV_SECOND_ADVISOR_TEXT_POS_X y = @SOV_SECOND_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSOVSecondAscendedAdvisorTraitName1]
+				format = center
+				maxWidth = 150
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "SOV_second_ascended_advisor_2_container"
+			orientation = center_up
+			position = { x = -55 y = @SOV_SECOND_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @SOV_SECOND_ADVISOR_CONTAINER_WIDTH height = @SOV_SECOND_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "SOV_second_ascended_advisor_2_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="SOV_second_ascended_advisor_2_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame" #"GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x=0	 y=@SOV_SECOND_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait2]
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="SOV_second_ascended_advisor_2_portrait"
+					spriteType = "" #"GFX_portrait_GER_albert_speer"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#ASCENDED ADVISOR NAME BOX
+			iconType = {
+				name ="SOV_second_ascended_advisor_2_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait2]
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="SOV_second_ascended_advisor_2_name"
+				orientation = center_down
+				position = { x = @SOV_SECOND_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "SOV_second_ascended_advisor_2_name_text"
+				format = center
+				maxWidth = @SOV_SECOND_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			#ASCENDED ADVISOR TRAIT BOX
+			iconType = {
+				name ="SOV_second_ascended_advisor_2_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait2]
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="SOV_second_ascended_advisor_2_trait"
+				orientation = center_down
+				position = { x = @SOV_SECOND_ADVISOR_TEXT_POS_X y = @SOV_SECOND_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSOVSecondAscendedAdvisorTraitName2]
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "SOV_second_ascended_advisor_3_container"
+			orientation = center_up
+			position = { x = 100 y = @SOV_SECOND_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @SOV_SECOND_ADVISOR_CONTAINER_WIDTH height = @SOV_SECOND_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "SOV_second_ascended_advisor_3_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="SOV_second_ascended_advisor_3_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame" #"GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x=0	 y=@SOV_SECOND_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait3]
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="SOV_second_ascended_advisor_3_portrait"
+					spriteType = "" #"GFX_portrait_GER_hermann_goring"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#ASCENDED ADVISOR NAME BOX
+			iconType = {
+				name ="SOV_second_ascended_advisor_3_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait3]
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="SOV_second_ascended_advisor_3_name"
+				orientation = center_down
+				position = { x = @SOV_SECOND_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "SOV_second_ascended_advisor_3_name_text"
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+
+			#ASCENDED ADVISOR TRAIT BOX
+			iconType = {
+				name ="SOV_second_ascended_advisor_3_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = [GetSOVSecondAscendedAdvisorTrait3]
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="SOV_second_ascended_advisor_3_trait"
+				orientation = center_down
+				position = { x = @SOV_SECOND_ADVISOR_TEXT_POS_X y = @SOV_SECOND_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetSOVSecondAscendedAdvisorTraitName3]
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,391 @@
+add_namespace = SOV_gkogui_s
+
+add_namespace = SOV_gkogui_t
+
+add_namespace = SOV_gkogui_b
+
+country_event = {
+	id = SOV_gkogui_s.1
+	title = SOV_gkogui_s.1.t
+	desc = SOV_gkogui_s.1.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	# How dare they!
+	option = {
+		name = SOV_gkogui_s.1.a
+		ai_chance = {
+			base = 100
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = SOV_skogui_on
+				}
+			}
+			set_global_flag = SOV_skogui_on
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_idea = SOV_second_fuhrer_trait
+				}
+			}
+			add_ideas = SOV_second_fuhrer_trait
+		}
+		#冗余判定
+		if = {
+			limit = {
+				has_idea = SOV_second_fuhrer_trait_b
+			}
+			remove_ideas = SOV_second_fuhrer_trait_b
+		}
+		if = {
+			limit = {
+				has_idea = SOV_second_fuhrer_trait_t
+			}
+			remove_ideas = SOV_second_fuhrer_trait_t
+		}
+		#
+		if = {
+			limit = {
+				has_global_flag = SOV_soviet_civil_war_over
+				NOT = {
+					has_country_flag = SOV_nzhanshibai_hexinguanxiuzheng
+				}
+			}
+			set_country_flag = SOV_nzhanshibai_hexinguanxiuzheng
+		}
+		hidden_effect = {
+			set_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = SOV_gkogui_t.1
+	title = SOV_gkogui_t.1.t
+	desc = SOV_gkogui_t.1.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	# How dare they!
+	option = {
+		name = SOV_gkogui_t.1.a
+		ai_chance = {
+			base = 100
+		}
+		#冗余判定
+		if = {
+			limit = {
+				has_idea = SOV_second_fuhrer_trait
+			}
+			remove_ideas = SOV_second_fuhrer_trait
+		}
+		if = {
+			limit = {
+				has_idea = SOV_second_fuhrer_trait_b
+			}
+			remove_ideas = SOV_second_fuhrer_trait_b
+		}
+		#
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = SOV_skogui_on
+				}
+			}
+			set_global_flag = SOV_skogui_on
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_idea = SOV_second_fuhrer_trait_t
+				}
+			}
+			add_ideas = SOV_second_fuhrer_trait_t
+		}
+		hidden_effect = {
+			set_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+	}
+}
+
+country_event = {
+	id = SOV_gkogui_b.1
+	title = SOV_gkogui_b.1.t
+	desc = SOV_gkogui_b.1.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	# How dare they!
+	option = {
+		name = SOV_gkogui_b.1.a
+		ai_chance = {
+			base = 100
+		}
+		#冗余判定
+		if = {
+			limit = {
+				has_idea = SOV_second_fuhrer_trait
+			}
+			remove_ideas = SOV_second_fuhrer_trait
+		}
+		if = {
+			limit = {
+				has_idea = SOV_second_fuhrer_trait_t
+			}
+			remove_ideas = SOV_second_fuhrer_trait_t
+		}
+		#
+		if = {
+			limit = {
+				NOT = {
+					has_global_flag = SOV_skogui_on
+				}
+			}
+			set_global_flag = SOV_skogui_on
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_idea = SOV_second_fuhrer_trait_b
+				}
+			}
+			add_ideas = SOV_second_fuhrer_trait_b
+		}
+		hidden_effect = {
+			set_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+	}
+}
+
+# ============================================================
+# 朱可夫任命任务·到期考核事件
+# 由 SOV_gko_appoint_zhukov_decision（mission 任务）的 timeout_effect 在120天到期时触发：
+#   SOV_gko_zhukov.1 = 政治点≥120，考核通过，朱可夫就任（任命效果已在 timeout_effect 结算）
+#   SOV_gko_zhukov.2 = 政治点不足，考核失败（托/布等其他线，或偏执度机制已移除，无额外惩罚）
+#   SOV_gko_zhukov.3 = 政治点不足且为斯大林线、偏执度机制仍在，失败并已 +15 偏执度
+# 事件仅作告知，不再重复执行任命/惩罚，避免重复结算。
+# ============================================================
+add_namespace = SOV_gko_zhukov
+
+country_event = {
+	id = SOV_gko_zhukov.1
+	title = SOV_gko_zhukov.1.t
+	desc = SOV_gko_zhukov.1.desc
+	picture = GFX_report_event_german_politician_speech	#占位事件图，待替换为朱可夫/国防委员会专属图
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_zhukov.1.a
+		ai_chance = {
+			base = 100
+		}
+		# 完成代价：朱可夫就任消耗100政治点（放在选项里，玩家点“确认”时才扣；想改数值改这里并同步本地化）
+		add_political_power = -100
+	}
+}
+
+country_event = {
+	id = SOV_gko_zhukov.2
+	title = SOV_gko_zhukov.2.t
+	desc = SOV_gko_zhukov.2.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_zhukov.2.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+country_event = {
+	id = SOV_gko_zhukov.3
+	title = SOV_gko_zhukov.3.t
+	desc = SOV_gko_zhukov.3.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_zhukov.3.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# ============================================================
+# 伏罗希洛夫任命任务·完成/失败事件
+# 由 SOV_gko_appoint_voroshilov_decision（mission）触发：
+#   SOV_gko_voroshilov.1 = 100天内陆军经验≥10，任务提前完成，伏罗希洛夫就任（任命已在 complete_effect 结算）；
+#                          选项确认时扣除10陆军经验（门槛攒10、完成扣10，净消耗；想改数值改这里并同步本地化）。
+#   SOV_gko_voroshilov.2 = 100天到期仍未达标，任务失败，已置 SOV_gko_voroshilov_failed 永久锁定（无额外惩罚）。
+# ============================================================
+add_namespace = SOV_gko_voroshilov
+
+country_event = {
+	id = SOV_gko_voroshilov.1
+	title = SOV_gko_voroshilov.1.t
+	desc = SOV_gko_voroshilov.1.desc
+	picture = GFX_report_event_german_politician_speech	#占位事件图，待替换为伏罗希洛夫/国防委员会专属图
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_voroshilov.1.a
+		ai_chance = {
+			base = 100
+		}
+		# 完成代价：扣除10陆军经验（可改；若想改成不扣，删除本行即可）
+		add_army_experience = -10
+	}
+}
+
+country_event = {
+	id = SOV_gko_voroshilov.2
+	title = SOV_gko_voroshilov.2.t
+	desc = SOV_gko_voroshilov.2.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_voroshilov.2.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# ============================================================
+# 贝利亚任命任务·完成/失败事件
+# 由 SOV_gko_appoint_beriya_decision（mission）触发：
+#   SOV_gko_beriya.1 = 130天内达标（斯大林线且偏执度系统活跃时偏执度>50；其余路线政治点≥110），贝利亚就任（任命已在 complete_effect 结算）；
+#                      选项确认时按“实际达成路线”扣代价：斯大林线+偏执度活跃 → -30偏执度（并钳制0~100、刷新UI）；其余 → -110政治点。
+#   SOV_gko_beriya.2 = 130天到期仍未达标，任务失败，已置 SOV_gko_beriya_failed 永久锁定（无额外惩罚）。
+# ============================================================
+add_namespace = SOV_gko_beriya
+
+country_event = {
+	id = SOV_gko_beriya.1
+	title = SOV_gko_beriya.1.t
+	desc = SOV_gko_beriya.1.desc
+	picture = GFX_report_event_german_politician_speech	#占位事件图，待替换为贝利亚/内务部专属图
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_beriya.1.a
+		ai_chance = {
+			base = 100
+		}
+		# 完成代价按实际达成条件分流（与 decisions 里 available 的三个分组严格对应）：
+		if = {
+			limit = {
+				check_variable = { SOV_second_fuhrer_portrait = 1 }	#斯大林线
+				has_country_flag = SOV_paranoia_system_active_flag	#且偏执度系统活跃（即走偏执度达标分支）
+			}
+			add_to_variable = { SOV_paranoia = -30 }	#扣30偏执度
+			SOV_paranoia_clamp_and_update_ui_effect = yes	#钳制0~100并刷新偏执度UI（原版脚本效果）
+		}
+		else = {
+			add_political_power = -110	#托洛茨基/布哈林线，或斯大林线但偏执度系统未启用（走PP达标分支）：扣110政治点
+		}
+		# 贝利亚就任40天后，首次启动“自动推进国策”隐藏事件链；推进事件会校验三槽中确有贝利亚（顾问ID=3）才执行
+		country_event = { id = SOV_gko_auto_focus.01 days = 40 }
+	}
+}
+
+country_event = {
+	id = SOV_gko_beriya.2
+	title = SOV_gko_beriya.2.t
+	desc = SOV_gko_beriya.2.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		name = SOV_gko_beriya.2.a
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+# ============================================================
+# 【贝利亚就任后 · 自动推进国策隐藏事件链】（hidden 无选项、无本地化，玩家看不到弹窗）
+# 方案A：每个目标国策对应一个独立 mission 任务（任务列表可见国策名+倒计时），推进事件按“线性前置”顺序逐个激活。
+# 机制：
+#   1) 贝利亚就任事件 SOV_gko_beriya.1 选项被点下 40 天后，首次触发本推进事件 SOV_gko_auto_focus.01；
+#   2) 本事件 trigger 先校验“核心圈已解锁 + 三个顾问槽中至少有一个是贝利亚(顾问ID=3)”，
+#      再按 if/else_if 顺序找“前置国策已完成、当前国策未完成且未高亮、对应任务未激活”的下一个国策，
+#      命中后只做两件事：activate_shine_on_focus 高亮国策 + activate_mission 激活对应可见任务；
+#   3) 任务倒计时结束，由该 mission 的 timeout_effect 执行 complete_national_focus 完成国策，
+#      再延迟 3~7 天反触发本推进事件，自动推进下一个；
+#   4) 全部国策完成后，if/else_if 分支全部不命中，循环自然停止。
+# 说明：
+#   · 不再使用限时 country_flag——mission 本身就是“进行中”的状态与倒计时载体，防重复靠 has_active_mission；
+#   · 每个分支的 has_completed_focus = 上一个国策ID 是“线性前置”判定：国策2 必须等国策1 完成后才会被激活；
+#   · 贝利亚可能进入任意空槽，故 trigger 用 OR 遍历三个槽变量，任一=3 即成立（与贝利亚 mission 动态写槽一致）；
+#   · complete_national_focus 走正常完成流程，会结算该国策 completion_reward（add_ideas/PP/事件等），
+#     因此 mission 里默认不要再手动抄一遍奖励，否则会重复发放；仅当实测某国策奖励确实未到账时才手动补。
+#
+# ★★★ 你需要自己填的占位（全局搜索 SOV_GKO_AUTO_FOCUS 即可定位）：
+#   ① 每个分支的“前置国策ID”：国策1 填 SOV_GKO_AUTO_FOCUS_1_PREREQ（它的前置），国策2 填国策1 的 ID，以此类推；
+#   ② 每个分支的“当前国策ID”：NOT has_completed_focus / has_shine_effect_on_focus / activate_shine_on_focus 三处必须同一个；
+#   ③ activate_mission 的任务 ID（要和 decisions/SOV_gko_decisions.txt 里的 mission id 一致）。
+#   要推进多个国策：复制整个 if 分支改成 _2/_3...，并在决议文件复制对应 mission、在 yml 复制对应本地化。
+# 警告：占位 ID 填成真实国策 ID 前，error.log 会提示找不到 focus（属正常），且不会真正完成国策；填好即恢复。
+# ============================================================
+add_namespace = SOV_gko_auto_focus
+
+country_event = {
+	id = SOV_gko_auto_focus.01
+	hidden = yes                #隐藏事件：不弹窗、无选项、无需本地化
+	is_triggered_only = yes     #只能由脚本 country_event 触发（贝利亚.1 的40天延迟 / 各 mission 到期反触发）
+
+	#总开关：核心圈已解锁（SOV_skogui_on），且三个顾问槽中至少有一个是贝利亚（顾问ID=3）才允许自动推进
+	#贝利亚可能进入任意空槽，故遍历三个槽变量，任一=3即成立（与贝利亚 mission 动态写槽一致；防止三槽已满、贝利亚未进槽时误启动）
+	trigger = {
+		has_global_flag = SOV_skogui_on
+		OR = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 3 }
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 3 }
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 3 }
+		}
+	}
+
+	immediate = {
+		# ===== 国策 1（模板：复制本 if 分支即可扩展国策 2、3...）=====
+		if = {
+			limit = {
+				#① 前置国策已完成（国策1 的前置；若该国策无前置、只想贝利亚就任后就启动，可删掉本行，或改成顾问变量判定）
+				has_completed_focus = SOV_GKO_AUTO_FOCUS_1_PREREQ
+				#② 当前国策尚未完成
+				NOT = { has_completed_focus = SOV_GKO_AUTO_FOCUS_1 }
+				#③ 当前没有在高亮该国策（防止重复高亮）
+				NOT = { has_shine_effect_on_focus = SOV_GKO_AUTO_FOCUS_1 }
+				#④ 对应任务未激活（mission 进行中绝不重复激活，这是最可靠的防重复判定）
+				NOT = { has_active_mission = SOV_gko_auto_focus_1_mission }
+			}
+			#高亮目标国策（国策树发光）
+			activate_shine_on_focus = SOV_GKO_AUTO_FOCUS_1
+			#激活可见 mission 任务（任务列表显示“正在完成该国策”+倒计时；任务定义在决议文件）
+			activate_mission = SOV_gko_auto_focus_1_mission
+		}
+
+		# ===== 国策 2（需要第二个时：取消下面注释并填 ID；同时复制对应 mission 与本地化）=====
+		#else_if = {
+		#	limit = {
+		#		#前置 = 国策1 已完成
+		#		has_completed_focus = SOV_GKO_AUTO_FOCUS_1
+		#		NOT = { has_completed_focus = SOV_GKO_AUTO_FOCUS_2 }
+		#		NOT = { has_shine_effect_on_focus = SOV_GKO_AUTO_FOCUS_2 }
+		#		NOT = { has_active_mission = SOV_gko_auto_focus_2_mission }
+		#	}
+		#	activate_shine_on_focus = SOV_GKO_AUTO_FOCUS_2
+		#	activate_mission = SOV_gko_auto_focus_2_mission
+		#}
+
+		# ===== 国策 3（复制国策2 分支：前置改成国策2，当前 id 改 _3，mission 改 _3）=====
+		#else_if = {
+		#	limit = {
+		#		has_completed_focus = SOV_GKO_AUTO_FOCUS_2
+		#		NOT = { has_completed_focus = SOV_GKO_AUTO_FOCUS_3 }
+		#		NOT = { has_shine_effect_on_focus = SOV_GKO_AUTO_FOCUS_3 }
+		#		NOT = { has_active_mission = SOV_gko_auto_focus_3_mission }
+		#	}
+		#	activate_shine_on_focus = SOV_GKO_AUTO_FOCUS_3
+		#	activate_mission = SOV_gko_auto_focus_3_mission
+		#}
+	}
+}

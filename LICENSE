@@ -1,0 +1,32 @@
+MIT License
+
+Copyright (c) 2026 海藻怡 (Haizaoyi)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+注：本 MIT 许可仅适用于本仓库中的原创脚本与代码（教程中给出的代码片段、
+SOV-GUI 内由海藻怡原创的 SOV_gko_* 脚本）。
+
+教程文档《核心圈速成教程（默认启用领袖为顾问槽）.txt》及原创数据 / 说明采用
+CC BY-SA 4.0（见 LICENSE-CC-BY-SA-4.0.txt）。
+
+SOV-GUI 内源自《Hearts of Iron IV》原版或第三方的文件（原版国策树 / 历史档、
+领袖立绘等美术资源）不随本许可转授，详见 NOTICE.md。

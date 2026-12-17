@@ -1,0 +1,474 @@
+SOV_gko_category = {
+	SOV_kkke_decision = {
+        icon = GFX_decision_generic_intelligence
+        allowed = {
+            always = yes
+        }
+        visible = {
+			always = no	#旧串行任命决议：永远不在界面显示，但 allowed=yes 仍可被 complete_decision 调用
+        }
+        available = {
+			NOT = {
+				has_country_flag = SOV_gko_advisor_over
+			}
+        }
+		ai_will_do = {
+			base = 0	#隐藏决议不让 AI 自动点（保留脚本调用能力）
+		}
+        cost = 100
+        fire_only_once = no
+        #days_re_enable = 50
+        days_remove = 120
+		remove_effect = {
+			custom_effect_tooltip = SOV_inner_circle_advisor_will_work_tt
+			custom_effect_tooltip = SOV_second_advisor_1_name_tt
+			show_ideas_tooltip = SOV_second_advisor_1_trait
+			custom_effect_tooltip = SOV_second_advisor_2_name_tt
+			show_ideas_tooltip = SOV_second_advisor_2_trait
+			custom_effect_tooltip = SOV_second_advisor_3_name_tt
+			show_ideas_tooltip = SOV_second_advisor_3_trait
+			hidden_effect = {	#隐藏触发效果
+				if = {
+					limit = {
+						check_variable = {
+							SOV_second_ascended_advisor_1_portrait = 0
+						}
+					}
+					set_variable = {
+						SOV_second_ascended_advisor_1_portrait = 1
+					}
+					add_ideas = SOV_second_advisor_1_trait
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							SOV_second_ascended_advisor_2_portrait = 0
+						}
+					}
+					set_variable = {
+						SOV_second_ascended_advisor_2_portrait = 2
+					}
+					add_ideas = SOV_second_advisor_2_trait
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							SOV_second_ascended_advisor_3_portrait = 0
+						}
+					}
+					set_variable = {
+						SOV_second_ascended_advisor_3_portrait = 3
+					}
+					add_ideas = SOV_second_advisor_3_trait
+					set_country_flag = SOV_gko_advisor_over
+				}
+			}
+		}
+    }
+
+	# ============================================================
+	# 【任务型决议 · 顾问一】朱可夫「胜利元帅」→ 动态分配：成功时 if 找第一个空槽（变量=0）写入顾问ID=1，不写死槽位
+	# 【任务形态】这是 mission 任务（靠 days_mission_timeout 变成任务，不是可点击的普通决议）：
+	#   · activation=always=no：不自动出现在决议列表，由 on_actions/SOV_gko_on_actions.txt
+	#     每日钩子用 activate_mission 自动激活（脚本下达任务，玩家无需点击）；
+	#   · 非可选任务（不写 selectable_mission），激活后玩家没有手动取消/提前完成按钮，只能等倒计时；
+	#   · available 用 hidden_trigger always=no 让“完成条件”永远不满足，任务不会提前结束或消失；
+	#   · 120 天倒计时结束，统一在 timeout_effect 里考核政治点（唯一结算入口）。
+	# 【到期考核】timeout_effect：
+	#   · has_political_power > 100（当前门槛，可自行改）→ 成功：动态找第一个空槽写入顾问ID=1、加朱可夫精神、弹 SOV_gko_zhukov.1；
+	#   · 否则 → 失败：置 SOV_gko_zhukov_failed 永久锁定（钩子不再激活，朱可夫永久无法经此任务就任，只能靠其他事件/国策补救），
+	#     弹失败事件；其中“斯大林线(portrait=1)且原版偏执度系统仍在(SOV_paranoia_system_active_flag)”
+	#     额外 +15 偏执度并钳制0~100，托/布等其他线无惩罚。
+	# 【互斥】朱可夫任务进行中，伏罗希洛夫/贝利亚卡的 available 用 has_active_mission 锁住；本任务不反向检查伏/贝。
+	# 想改时长调 days_mission_timeout（天）；想改 PP 门槛改 timeout_effect 里的 has_political_power 数值（与本地化同步）；
+	# 想让失败后可重试，删掉 timeout_effect 里的 set_country_flag 与钩子里的 NOT has_country_flag。
+	# ============================================================
+	SOV_gko_appoint_zhukov_decision = {
+		icon = GFX_decision_generic_army
+		allowed = {
+			original_tag = SOV
+		}
+
+		# 任务样式：is_good=no 用红色待办/坏任务标记（与 YYI_limited_war_mission 一致）
+		is_good = yes
+
+		# 完成条件永远不满足（hidden 不显示灰色条件）：保证任务只能走到 120 天超时结算，不会因 available 为真而提前完成/消失
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：完全由每日钩子 activate_mission 激活（activate_mission 会绕过 allowed/activation）
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes  #任务只结算一次（成功/失败后永久消失；失败锁定另由 SOV_gko_zhukov_failed + 钩子保证）
+		days_mission_timeout = 120  #任务倒计时（天），到期执行 timeout_effect；自动激活由 on_actions 钩子负责
+
+		# ===== 到期统一考核：政治点≥120 才任命朱可夫（唯一结算入口，玩家无法手动取消）=====
+		timeout_effect = {
+			if = {
+				limit = {
+					has_political_power > 100  #政治点严格大于100（即至少101），考核通过；想改门槛改这里并同步本地化
+				}
+				custom_effect_tooltip = SOV_second_advisor_1_name_tt
+				show_ideas_tooltip = SOV_second_advisor_1_trait
+				hidden_effect = {
+					# ===== 动态空槽分配：哪个顾问槽当前为空（变量=0），朱可夫就进哪个槽 =====
+					# 注意：变量名里的 _1/_2/_3 是“槽位编号”，变量的值才是“顾问ID”（0空/1朱可夫/2伏罗希洛夫/3贝利亚）。
+					# 所以朱可夫无论进哪个槽，该槽变量都写 1（顾问ID）；面板立绘与槽位名字/特质文本都按这个值自动匹配，无需改UI。
+					if = {
+						limit = { check_variable = { SOV_second_ascended_advisor_1_portrait = 0 } }	#槽1为空
+						set_variable = { SOV_second_ascended_advisor_1_portrait = 1 }	#朱可夫进槽1（值=1）
+						add_ideas = SOV_second_advisor_1_trait	#朱可夫顾问精神（按顾问ID，与进哪个槽无关）
+					}
+					else_if = {
+						limit = { check_variable = { SOV_second_ascended_advisor_2_portrait = 0 } }	#槽2为空
+						set_variable = { SOV_second_ascended_advisor_2_portrait = 1 }	#朱可夫进槽2（值仍=1）
+						add_ideas = SOV_second_advisor_1_trait
+					}
+					else_if = {
+						limit = { check_variable = { SOV_second_ascended_advisor_3_portrait = 0 } }	#槽3为空
+						set_variable = { SOV_second_ascended_advisor_3_portrait = 1 }	#朱可夫进槽3（值仍=1）
+						add_ideas = SOV_second_advisor_1_trait
+					}
+					# 三槽皆非0 = 三位顾问全部到位，置“核心圈已满”标记（正常流程朱可夫是第一个，此处通常不触发，仅作顺序放开后的兜底）
+					if = {
+						limit = {
+							NOT = {
+								OR = {
+									check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+									check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+									check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+								}
+							}
+						}
+						set_country_flag = SOV_gko_advisor_over
+					}
+					# 正常流程下朱可夫是解锁后第一个自动任务、且进行中锁住伏/贝，故结算时三槽必空、必有一个分支命中；
+					# 若极端情况下三槽皆满则三个分支都不命中（不会写入槽位），可在此补 else 兜底。
+				}
+				country_event = { id = SOV_gko_zhukov.1 hours = 1 }  #成功就任事件
+			}
+			# ===== 政治点不足：任务失败，永久锁定 =====
+			else = {
+				set_country_flag = SOV_gko_zhukov_failed  #失败标记：钩子不再自动激活，任务也不会再出现
+				#斯大林线且原版偏执度系统仍在 → 增加15点偏执度（钳制0~100并刷新UI，避免溢出）
+				if = {
+					limit = {
+						check_variable = { SOV_second_fuhrer_portrait = 1 }  #当前核心圈领袖为斯大林（1=斯/2=托/3=布）
+						has_country_flag = SOV_paranoia_system_active_flag  #原版偏执度机制尚未被移除
+					}
+					add_to_variable = { SOV_paranoia = 15 }
+					SOV_paranoia_clamp_and_update_ui_effect = yes  #原版脚本效果：clamp 0~100 并刷新偏执度UI
+					country_event = { id = SOV_gko_zhukov.3 hours = 1 }  #失败且触发偏执度惩罚事件
+				}
+				#其他线（托洛茨基/布哈林）或偏执度机制已移除：无额外惩罚，仅失败事件
+				else = {
+					country_event = { id = SOV_gko_zhukov.2 hours = 1 }
+				}
+			}
+		}
+	}
+
+	# ============================================================
+	# 【任务型决议 · 顾问二】伏罗希洛夫「骑兵元帅」→ 不可取消 mission，核心圈解锁即与朱可夫/贝利亚同时激活
+	# 完成方式：100 天内陆军经验≥10（army_experience > 9，整数即≥10）→ available 满足，任务提前自动完成（complete_effect）；
+	#           若 100 天到期仍未达标 → timeout_effect 失败，置 SOV_gko_voroshilov_failed 永久锁定（钩子不再激活）。
+	# 任命（动态找空槽写顾问ID=2 + 伏罗希洛夫精神 + 满员检查）在 complete_effect 立即执行；
+	# 扣 10 点陆军经验放在完成事件 SOV_gko_voroshilov.1 的选项里（玩家确认时扣除，因门槛≥10不会扣负）。
+	# 想改时长调 days_mission_timeout；想改门槛调 available 里的 army_experience 数值（与事件选项扣减、本地化同步）。
+	# ============================================================
+	SOV_gko_appoint_voroshilov_decision = {
+		icon = GFX_decision_generic_military
+		allowed = {
+			original_tag = SOV
+		}
+
+		is_good = yes	#正面任命任务（绿色）
+
+		# 提前完成条件：陆军经验≥10。满足时 mission 自动完成并执行 complete_effect（无需玩家点击）
+		available = {
+			army_experience > 9
+		}
+
+		# 不自动出现在决议列表：由每日钩子 activate_mission 激活（与朱可夫、贝利亚同时下达）
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes	#任务只结算一次；失败锁定另由 SOV_gko_voroshilov_failed + 钩子保证
+		days_mission_timeout = 100	#最长 100 天；期间满足 available 即提前完成，到期未满足走 timeout_effect
+
+		# ===== 提前完成：立即任命 + 弹完成事件（扣10陆军经验在事件选项里）=====
+		complete_effect = {
+			custom_effect_tooltip = SOV_second_advisor_2_name_tt
+			show_ideas_tooltip = SOV_second_advisor_2_trait
+			hidden_effect = {
+				# 动态空槽分配：哪个槽为空（=0）就进哪个槽；该槽变量写顾问ID=2（2=伏罗希洛夫）
+				if = {
+					limit = { check_variable = { SOV_second_ascended_advisor_1_portrait = 0 } }
+					set_variable = { SOV_second_ascended_advisor_1_portrait = 2 }
+					add_ideas = SOV_second_advisor_2_trait
+				}
+				else_if = {
+					limit = { check_variable = { SOV_second_ascended_advisor_2_portrait = 0 } }
+					set_variable = { SOV_second_ascended_advisor_2_portrait = 2 }
+					add_ideas = SOV_second_advisor_2_trait
+				}
+				else_if = {
+					limit = { check_variable = { SOV_second_ascended_advisor_3_portrait = 0 } }
+					set_variable = { SOV_second_ascended_advisor_3_portrait = 2 }
+					add_ideas = SOV_second_advisor_2_trait
+				}
+				# 三槽皆非0 = 三位顾问全部到位，置“核心圈已满”标记
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+								check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+								check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+							}
+						}
+					}
+					set_country_flag = SOV_gko_advisor_over
+				}
+			}
+			country_event = { id = SOV_gko_voroshilov.1 hours = 1 }	#完成事件：选项里扣10陆军经验
+		}
+
+		# ===== 100 天到期仍未满足 available（陆军经验不足10）：失败并永久锁定 =====
+		timeout_effect = {
+			set_country_flag = SOV_gko_voroshilov_failed	#失败标记：钩子不再激活，伏罗希洛夫无法再经此任务就任
+			country_event = { id = SOV_gko_voroshilov.2 hours = 1 }	#失败事件（无额外惩罚）
+		}
+	}
+
+	# ============================================================
+	# 【任务型决议 · 顾问三】贝利亚「内务人民委员」→ 不可取消 mission，核心圈解锁即与朱可夫/伏罗希洛夫同时激活
+	# 完成方式（130 天内满足即提前完成，available 满足→complete_effect）：
+	#   · 斯大林线（SOV_second_fuhrer_portrait=1）：政治偏执度 > 50；完成选项扣 30 点偏执度（钳制0~100）；
+	#   · 托洛茨基/布哈林线（非斯大林）：政治点 ≥ 110（has_political_power > 109）；完成选项扣 110 政治点。
+	# 若 130 天到期仍未达标 → timeout_effect 失败，置 SOV_gko_beriya_failed 永久锁定。
+	# 任命（动态找空槽写顾问ID=3 + 贝利亚精神 + 满员检查）在 complete_effect 立即执行；扣减放在完成事件 SOV_gko_beriya.1 选项里。
+	# 想改时长调 days_mission_timeout；想改门槛同步改 available、事件选项扣减与本地化。
+	# ============================================================
+	SOV_gko_appoint_beriya_decision = {
+		icon = GFX_decision_generic_intelligence
+		allowed = {
+			original_tag = SOV
+		}
+
+		is_good = yes
+
+		# 提前完成条件（OR 内三个 AND 分组，按领袖路线 + 偏执度系统状态分流；想改门槛改对应数值并同步事件选项/本地化）：
+		available = {
+			OR = {
+				# ① 斯大林线 且 原版偏执度系统活跃（有 SOV_paranoia_system_active_flag）：偏执度 > 50（即≥51）
+				AND = {
+					check_variable = { SOV_second_fuhrer_portrait = 1 }
+					has_country_flag = SOV_paranoia_system_active_flag
+					check_variable = { SOV_paranoia > 50 }
+				}
+				# ② 斯大林线，但偏执度系统未启动/已移除（无 flag，SOV_paranoia 恒为0）：回退用政治点 ≥ 110，避免任务永远无法达标而死局
+				AND = {
+					check_variable = { SOV_second_fuhrer_portrait = 1 }
+					NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+					has_political_power > 109
+				}
+				# ③ 托洛茨基/布哈林线（非斯大林，portrait≠1）：政治点 ≥ 110
+				AND = {
+					NOT = { check_variable = { SOV_second_fuhrer_portrait = 1 } }
+					has_political_power > 109
+				}
+			}
+		}
+
+		# 不自动出现：由每日钩子 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes
+		days_mission_timeout = 130	#最长 130 天
+
+		# ===== 提前完成：立即任命 + 弹完成事件（扣减在事件选项，按路线区分）=====
+		complete_effect = {
+			custom_effect_tooltip = SOV_second_advisor_3_name_tt
+			show_ideas_tooltip = SOV_second_advisor_3_trait
+			hidden_effect = {
+				# 动态空槽分配：哪个槽为空（=0）就进哪个槽；该槽变量写顾问ID=3（3=贝利亚）
+				if = {
+					limit = { check_variable = { SOV_second_ascended_advisor_1_portrait = 0 } }
+					set_variable = { SOV_second_ascended_advisor_1_portrait = 3 }
+					add_ideas = SOV_second_advisor_3_trait
+				}
+				else_if = {
+					limit = { check_variable = { SOV_second_ascended_advisor_2_portrait = 0 } }
+					set_variable = { SOV_second_ascended_advisor_2_portrait = 3 }
+					add_ideas = SOV_second_advisor_3_trait
+				}
+				else_if = {
+					limit = { check_variable = { SOV_second_ascended_advisor_3_portrait = 0 } }
+					set_variable = { SOV_second_ascended_advisor_3_portrait = 3 }
+					add_ideas = SOV_second_advisor_3_trait
+				}
+				# 三槽皆非0 = 三位顾问全部到位，置“核心圈已满”标记
+				if = {
+					limit = {
+						NOT = {
+							OR = {
+								check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+								check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+								check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+							}
+						}
+					}
+					set_country_flag = SOV_gko_advisor_over
+				}
+			}
+			country_event = { id = SOV_gko_beriya.1 hours = 1 }	#完成事件：选项里按路线扣30偏执度或110PP
+		}
+
+		# ===== 130 天到期仍未满足 available：失败并永久锁定 =====
+		timeout_effect = {
+			set_country_flag = SOV_gko_beriya_failed	#失败标记：钩子不再激活，贝利亚无法再经此任务就任
+			country_event = { id = SOV_gko_beriya.2 hours = 1 }	#失败事件（无额外惩罚）
+		}
+	}
+
+	# ============================================================
+	# 【自动国策任务 · 模板·方案A】贝利亚就任后，由隐藏推进事件 SOV_gko_auto_focus.01 用 activate_mission 激活
+	# 每个目标国策对应一个独立 mission：任务列表可见“正在完成哪个国策”+倒计时，到期在 timeout_effect 完成国策。
+	# 复制方法：国策2 就把本块整体复制一份，id 改 SOV_gko_auto_focus_2_mission，
+	#           days_mission_timeout 改等待天数，focus 改国策2 ID，并在 yml 复制 name/desc 两行、事件里加对应 else_if。
+	# ★★★ 填法（必须与 events/sov_skogui_event.txt 的 SOV_gko_auto_focus.01 分支一一对应）：
+	#   ① 任务 id：SOV_gko_auto_focus_1_mission（复制成第2个时改 _2，并同步事件里的 activate_mission / has_active_mission）；
+	#   ② days_mission_timeout：任务倒计时天数（天），纯等待时长，与国策 cost 无关（complete_national_focus 是瞬间完成）；
+	#   ③ timeout_effect 里 complete_national_focus 的 focus = 真实国策 ID（与事件里三处 ID 完全一致）；
+	#   ④ 任务结束后延迟 3~7 天反触发推进事件 SOV_gko_auto_focus.01，自动推进下一个（不需要循环可删掉 country_event 行）。
+	# 说明：activation=always=no 不会自己出现在决议列表，只能由推进事件激活；
+	#       available 用 hidden_trigger always=no 锁死，任务不会提前完成，只能等倒计时；
+	#       complete_national_focus 走正常完成流程，会结算该国策 completion_reward（add_ideas/PP/事件等），
+	#       因此默认不要在这里重复抄国策奖励，否则会发两次；
+	#       仅当实测某国策奖励确实未到账（极少数，如奖励挂在特殊 on_action），才把该国策 completion_reward 效果
+	#       复制到下面注释掉的 hidden_effect 里手动补。
+	# ============================================================
+	SOV_gko_auto_focus_1_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成目标国策/朱可夫相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（自动推进国策）
+
+		#完成条件永远不满足：只能走倒计时 timeout_effect，不会提前 complete_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		#不自动出现：由 SOV_gko_auto_focus.01 推进事件用 activate_mission 激活（activate_mission 会绕过 allowed/activation）
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#每个国策任务只结算一次，完成后自动从任务列表消失
+		days_mission_timeout = 70			#★倒计时天数（天）：纯等待时长，想让玩家等多久就填多少（与国策 cost 无关）
+
+		# ===== 倒计时结束：自动完成目标国策 → 反触发推进事件（挑选并激活下一个国策任务）=====
+		timeout_effect = {
+			#③ 强制完成目标国策（正常结算该国策 completion_reward；若实测不结算，再用下方 hidden_effect 手动补）
+			complete_national_focus = {
+				focus = SOV_GKO_AUTO_FOCUS_1	#★替换成真实国策 ID（必须与事件 SOV_gko_auto_focus.01 里的三处一致）
+			}
+			#兜底（默认注释）：仅当确认 complete_national_focus 没有结算该国策奖励时，才取消注释并把国策 completion_reward 效果抄进来
+			#hidden_effect = {
+			#	#在这里手动补该国策 completion_reward 里的效果（add_ideas / add_political_power / country_event 等）
+			#}
+			#④ 3~7 天后再次触发推进事件；全部国策完成后，推进事件 if 链不命中，循环自然停止
+			country_event = {
+				id = SOV_gko_auto_focus.01
+				days = 3
+				random_days = 4
+			}
+		}
+	}
+}
+
+SOV_debug_category = {
+	SOV_debug_s_decision = {
+        icon = generic_intel_boost_ideology
+        allowed = {
+            always = yes
+        }
+        visible = {
+			always = yes	
+        }
+        available = {
+			always = yes
+        }
+		ai_will_do = {
+			base = -999
+		}
+        cost = 0
+        fire_only_once = no
+        #days_re_enable = 50
+        #days_remove = 120
+		complete_effect = {
+			#set_global_flag = SOV_skogui_on
+			country_event = { id = SOV_gkogui_s.1 }
+		}
+    }
+
+	SOV_debug_t_decision = {
+        icon = generic_intel_boost_ideology
+        allowed = {
+            always = yes
+        }
+        visible = {
+			always = yes	
+        }
+        available = {
+			always = yes
+        }
+		ai_will_do = {
+			base = -999
+		}
+        cost = 0
+        fire_only_once = no
+        #days_re_enable = 50
+        #days_remove = 120
+		complete_effect = {
+			#set_global_flag = SOV_skogui_on
+			country_event = { id = SOV_gkogui_t.1 }
+		}
+    }
+
+	SOV_debug_b_decision = {
+        icon = generic_intel_boost_ideology
+        allowed = {
+            always = yes
+        }
+        visible = {
+			always = yes	
+        }
+        available = {
+			always = yes
+        }
+		ai_will_do = {
+			base = -999
+		}
+        cost = 0
+        fire_only_once = no
+        #days_re_enable = 50
+        #days_remove = 120
+		complete_effect = {
+			#set_global_flag = SOV_skogui_on
+			country_event = { id = SOV_gkogui_b.1 }
+		}
+    }
+}

@@ -1,0 +1,1031 @@
+##################
+### 核心圈速成一体化教程，by海藻怡 qq1297517540  钢4代码交流：群霜泽图书馆（翰林院）786250677
+##################
+
+#使用教程，可直接复制对应代码使用，或将YYI改为其他国家tag。
+#注：本文件请勿放入会被游戏读取的mod文件夹或游戏文件夹中，本文件仅将核心圈必要代码整合为一起，使用时请复制代码到对应文件夹中。
+
+
+
+#核心圈gui，位于\interface\xx.gui
+#gui的gfx资源原版皆有
+
+@YYI_SECOND_ADVISOR_CONTAINER_POS_Y = 340
+@YYI_SECOND_ADVISOR_CONTAINER_WIDTH = 150
+@YYI_SECOND_ADVISOR_CONTAINER_HEIGHT = 120
+@YYI_SECOND_ADVISOR_TEXT_POS_X = -75
+@YYI_SECOND_ADVISOR_TEXT_POS_Y = 30
+@YYI_SECOND_ADVISOR_FRAME_POS_Y = -11
+@YYI_SECOND_ADVISOR_POS_Y = -28
+@YYI_SECOND_POSTERS_Y = 0
+@YYI_SECOND_TEXT_LEFT_X = 15
+@YYI_SECOND_TEXT_CENTER_X = 170
+@YYI_SECOND_TEXT_RIGHT_X = 315
+@YYI_SECOND_TEXTS_Y = 215
+guiTypes = {
+	containerWindowType = {
+		name = "YYI_second_inner_circle_ui_window"
+		orientation = lower_left
+		position = { x = 0 y = 0 }
+		size = { width = 600 height = 550 }
+		clipping = no
+
+		#BACKGROUND
+		background = {
+			name = "YYI_second_background"
+			quadTextureSprite="GFX_inner_circle_decor_bg"
+			alwaystransparent = yes
+		}
+
+		#BACKGROUND SPOTLIGHT
+		background = {
+			name = "YYI_second_background_spotlight"
+			position = { x=23 y=24 }
+			quadTextureSprite="GFX_spotlight_overlay"
+			alwaystransparent = yes
+		}
+
+		#TITLE
+		instantTextBoxType = {
+			name ="YYI_second_inner_circle_title_name"
+			orientation = center_up
+			position = { x = -280 y = 20 }
+			font = "hoi_36header"
+			text = "YYI_second_inner_circle_title_text"
+			format = center
+			maxWidth = 600
+		}
+
+		#MINIMIZE BUTTON
+		#buttonType = {
+		#	name = "YYI_second_hide_button"
+		#	position = { x = -30 y = 22 }
+		#	quadTextureSprite ="GFX_closebutton"
+		#	buttonFont = "Main_14_black"
+		#	Orientation = "UPPER_RIGHT"
+		#	clicksound = click_close
+		#	pdx_tooltip = "YYI_second_inner_circle_hide_button_tt"
+		#}
+
+
+		#######################
+		### FUHRER PORTRAIT ###
+		#######################
+
+		containerWindowType = {
+			name = "YYI_second_fuhrer_container"
+			orientation = center_up
+			position = { x = -80 y = 60 }
+			size = { width = 200 height = 161 }
+			clipping = no
+
+			containerWindowType = {
+				name = "YYI_second_fuhrer_portrait_container"
+				orientation = center_up
+				position = { x = -62 y = 0 }
+				size = { width = 123 height = 161 }
+				clipping = no
+
+				#PORTRAIT
+				#iconType = {	#圆形立绘xy位置，想用圆形必须将这个组件启用，注释或删除顾问槽组件
+				#	name ="YYI_second_fuhrer_portrait"
+				#	spriteType = "" #"GFX_DEGUI_sailiya"
+				#	orientation = upper_left
+				#	position = { x=2	 y=18 }
+				#	alwaystransparent = yes
+				#}
+
+				#FRAME
+				#iconType = {
+				#	name ="YYI_second_fuhrer_frame"
+				#	spriteType = "GFX_circular_frame_fuhrer" #圆形头像框，想用原版德国圆头像的可以用，若不手动做圆形立绘，那么显示会有问题。
+				#	orientation = center
+				#	position = { x=0	 y=0 }
+				#	centerposition = yes
+				#	context_aware_tooltip = [GetYYISecondFuhrerDesc]
+				#}
+
+				#圆形领袖组件改顾问槽组件，适合不想做圆形头像的，普通156x210立绘也能用
+				iconType = {
+					name ="YYI_second_fuhrer_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame"
+					orientation = center
+					position = { x=0	 y=10 }
+					centerposition = yes
+					context_aware_tooltip = [GetYYISecondFuhrerDesc]
+				}
+
+				#顾问槽领袖立绘组件
+				iconType = {
+					name ="YYI_second_fuhrer_portrait"
+					spriteType = ""
+					orientation = upper_left
+					position = { x=22	 y=49 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#FUHRER NAME BOX
+			iconType = {
+				name ="YYI_second_fuhrer_name_box"
+				spriteType = "GFX_fuhrer_name_ribbon"
+				orientation = center
+				position = { x=0	 y=95 }
+				centerposition = yes
+			}
+
+			#FUHRER NAME
+			instantTextBoxType = {
+				name ="YYI_second_fuhrer_name"
+				orientation = center_down
+				position = { x = -100 y = 0 }
+				font = "hoi_20b" #"hoi_18mbs"
+				context_aware_text = [GetYYISecondFuhrerName]
+				format = center
+				maxWidth = 200
+				alwaystransparent = yes
+			}
+
+			#TITLE BOX
+			iconType = {
+				name ="YYI_second_fuhrer_title_box"
+				spriteType = "GFX_trait_box_fuhrer"
+				orientation = center
+				position = { x=0	 y=111 }
+				centerposition = yes
+				#context_aware_tooltip = YYI_second_fuhrer_title
+			}
+
+			#FUHRER TITLE
+			instantTextBoxType = {
+				name ="YYI_second_fuhrer_title"
+				orientation = center_down
+				position = { x = -100 y = 20 }
+				font = "hoi_18mbs"
+				context_aware_text = [GetYYISecondFuhrerTitleName]
+				format = center
+				maxWidth = 200
+				alwaystransparent = yes
+			}
+
+			#FUHRER TRAIT BOX（领袖特质框，tooltip 取特质描述）
+			iconType = {
+				name ="YYI_second_fuhrer_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0 y=140 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondFuhrerTrait]
+			}
+
+			#FUHRER TRAIT NAME（领袖特质名）
+			instantTextBoxType = {
+				name ="YYI_second_fuhrer_trait"
+				orientation = center
+				position = { x = -73 y = 125 }
+				font = "hoi_18mbs"
+				context_aware_text = [GetYYISecondFuhrerTraitName]
+				#text = "YYI_second_inner_circle_title_text"
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+		}
+
+
+
+		##########################
+		### ASCENDED PORTRAITS ###
+		##########################
+
+		containerWindowType = {
+			name = "YYI_second_ascended_advisor_1_container"
+			orientation = center_up
+			position = { x = -210 y = @YYI_SECOND_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @YYI_SECOND_ADVISOR_CONTAINER_WIDTH height = @YYI_SECOND_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "YYI_second_ascended_advisor_1_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="YYI_second_ascended_advisor_1_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame" #"GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x=0	 y=@YYI_SECOND_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait1]
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="YYI_second_ascended_advisor_1_portrait"
+					spriteType = ""
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#ASCENDED ADVISOR NAME BOX
+			iconType = {
+				name ="YYI_second_ascended_advisor_1_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait1]
+			}
+
+			#ASCENDED ADVISOR NAME
+			instantTextBoxType = {
+				name ="YYI_second_ascended_advisor_1_name"
+				orientation = center_down
+				position = { x = @YYI_SECOND_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "YYI_second_ascended_advisor_1_name_text"
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+
+			#ASCENDED ADVISOR TRAIT BOX
+			iconType = {
+				name ="YYI_second_ascended_advisor_1_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait1]
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="YYI_second_ascended_advisor_1_trait"
+				orientation = center_down
+				position = { x = @YYI_SECOND_ADVISOR_TEXT_POS_X y = @YYI_SECOND_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetYYISecondAscendedAdvisorTraitName1]
+				format = center
+				maxWidth = 150
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "YYI_second_ascended_advisor_2_container"
+			orientation = center_up
+			position = { x = -55 y = @YYI_SECOND_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @YYI_SECOND_ADVISOR_CONTAINER_WIDTH height = @YYI_SECOND_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "YYI_second_ascended_advisor_2_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="YYI_second_ascended_advisor_2_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame" #"GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x=0	 y=@YYI_SECOND_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait2]
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="YYI_second_ascended_advisor_2_portrait"
+					spriteType = "" #"GFX_portrait_GER_albert_speer"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#ASCENDED ADVISOR NAME BOX
+			iconType = {
+				name ="YYI_second_ascended_advisor_2_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait2]
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="YYI_second_ascended_advisor_2_name"
+				orientation = center_down
+				position = { x = @YYI_SECOND_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "YYI_second_ascended_advisor_2_name_text"
+				format = center
+				maxWidth = @YYI_SECOND_ADVISOR_CONTAINER_WIDTH
+				alwaystransparent = yes
+			}
+
+			#ASCENDED ADVISOR TRAIT BOX
+			iconType = {
+				name ="YYI_second_ascended_advisor_2_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait2]
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="YYI_second_ascended_advisor_2_trait"
+				orientation = center_down
+				position = { x = @YYI_SECOND_ADVISOR_TEXT_POS_X y = @YYI_SECOND_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetYYISecondAscendedAdvisorTraitName2]
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "YYI_second_ascended_advisor_3_container"
+			orientation = center_up
+			position = { x = 100 y = @YYI_SECOND_ADVISOR_CONTAINER_POS_Y }
+			size = { width = @YYI_SECOND_ADVISOR_CONTAINER_WIDTH height = @YYI_SECOND_ADVISOR_CONTAINER_HEIGHT }
+			clipping = no
+
+			containerWindowType = {
+				name = "YYI_second_ascended_advisor_3_portrait_container"
+				orientation = center_up
+				position = { x = -46 y = 0}
+				size = { width = 91 height = 119 }
+				clipping = no
+
+				#FRAME
+				iconType = {
+					name ="YYI_second_ascended_advisor_3_frame"
+					spriteType = "GFX_ascended_advisors_unappointed_frame" #"GFX_ascended_advisors_frame"
+					orientation = center
+					position = { x=0	 y=@YYI_SECOND_ADVISOR_FRAME_POS_Y }
+					centerPosition = yes
+					context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait3]
+				}
+
+				#PORTRAIT
+				iconType = {
+					name ="YYI_second_ascended_advisor_3_portrait"
+					spriteType = "" #"GFX_portrait_GER_hermann_goring"
+					orientation = upper_left
+					position = { x=7	 y=6 }
+					scale = 0.5
+					alwaystransparent = yes
+				}
+			}
+
+			#ASCENDED ADVISOR NAME BOX
+			iconType = {
+				name ="YYI_second_ascended_advisor_3_name_box"
+				spriteType = "GFX_ascended_advisor_name_box"
+				orientation = center
+				position = { x=0	 y=71 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait3]
+			}
+
+			#NAME
+			instantTextBoxType = {
+				name ="YYI_second_ascended_advisor_3_name"
+				orientation = center_down
+				position = { x = @YYI_SECOND_ADVISOR_TEXT_POS_X y = 0 }
+				font = "hoi_20b"
+				context_aware_text = "YYI_second_ascended_advisor_3_name_text"
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+
+			#ASCENDED ADVISOR TRAIT BOX
+			iconType = {
+				name ="YYI_second_ascended_advisor_3_trait_box"
+				spriteType = "GFX_ascended_advisor_trait_box"
+				orientation = center
+				position = { x=0	 y=102 }
+				centerposition = yes
+				context_aware_tooltip = [GetYYISecondAscendedAdvisorTrait3]
+			}
+
+			#TRAIT
+			instantTextBoxType = {
+				name ="YYI_second_ascended_advisor_3_trait"
+				orientation = center_down
+				position = { x = @YYI_SECOND_ADVISOR_TEXT_POS_X y = @YYI_SECOND_ADVISOR_TEXT_POS_Y }
+				font = "hoi_18mbs"
+				context_aware_text = [GetYYISecondAscendedAdvisorTraitName3]
+				format = center
+				maxWidth = 150
+				alwaystransparent = yes
+			}
+		}
+	}
+}
+
+
+#首先你可能会问到的问题：
+#1.为什么要一个顾问槽里有多个人物的立绘、动态本地化判定？
+#1.答：因为原版德国核心圈是多人VS3顾问槽，有可能你第一个选的顾问是戈林，又可能是戈培尔，第一个选择的顾问上第一顾问槽，所以根据你选择的顺序上哪个槽。如果你是3人=3人槽，又不想按照顺序上顾问槽，那么可以直接在核心圈定义和动态本地化中只写对应顾问槽只有哪些人。
+
+
+#核心圈定义，位于common\focus_inlay_windows
+
+YYI_second_inner_circle_inlay_window = {	#核心圈的id，国策内定义需要写
+	window_name = YYI_second_inner_circle_ui_window	#gui的id
+	internal = yes	#在国策里
+	visible = {
+		always = yes	#核心圈可见，如果不想有什么条件解锁，那么始终为真
+	}
+	scripted_images = {
+		# 领袖肖像
+		YYI_second_fuhrer_portrait = {
+			GFX_blank_leader_portrait = { check_variable = { YYI_second_fuhrer_portrait = 0 } }	#空白，不是圆形立绘的话需要使用
+			GFX_YYI_XXX = { check_variable = { YYI_second_fuhrer_portrait = 1 } }	#不是圆形立绘的话需要使用，立绘像素为156x210
+			#如果你想领袖的位置也可能有别人上，那么按照下方的写法立绘GFX = { check_variable = { YYI_second_fuhrer_portrait = 2 } }
+		}
+
+		#原版已有资源：
+		#GFX_ascended_advisors_frame
+		#GFX_ascended_advisors_unappointed_frame
+		#GFX_blank_leader_portrait
+
+		# ===== 顾问 1 肖像（固定人物 1 占位） =====
+		YYI_second_ascended_advisor_1_portrait = {
+			#GFX_DEGUI_ozmatu = yes #如果想直接上人物，可以用定义好的立绘gfx = yes
+			GFX_blank_leader_portrait = { check_variable = { YYI_second_ascended_advisor_1_portrait = 0 } }	#空白
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_1_portrait = 1 } }	#其他立绘，也就是其他人，多少人就加多少gfx在这里，这里是顾问1槽，想多人都可能上这个槽，就需要写多个gfx变量判定。必须是已定义过的立绘，立绘像素为156x210.
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_1_portrait = 2 } }	#假设总共有3人，那么3人可能上这个槽
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_1_portrait = 3 } }
+		}
+		#顾问边框变化
+
+		# ===== 顾问 2 肖像（固定人物 2 占位） =====
+		YYI_second_ascended_advisor_2_portrait = {
+			GFX_blank_leader_portrait = { check_variable = { YYI_second_ascended_advisor_2_portrait = 0 } }	#空白
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_2_portrait = 1 } }	#其他立绘，也就是其他人，多少人就加多少gfx在这里，这里是顾问1槽，想多人都可能上这个槽，就需要写多个gfx变量判定。必须是已定义过的立绘，立绘像素为156x210.
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_2_portrait = 2 } }	#假设总共有3人，那么3人可能上这个槽
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_2_portrait = 3 } }
+		}
+
+		# ===== 顾问 3 肖像（固定人物 3 占位） =====
+		YYI_second_ascended_advisor_3_portrait = {
+			GFX_blank_leader_portrait = { check_variable = { YYI_second_ascended_advisor_3_portrait = 0 } }	#空白
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_3_portrait = 1 } }	#其他立绘，也就是其他人，多少人就加多少gfx在这里，这里是顾问1槽，想多人都可能上这个槽，就需要写多个gfx变量判定。必须是已定义过的立绘，立绘像素为156x210.
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_3_portrait = 2 } }	#假设总共有3人，那么3人可能上这个槽
+			GFX_YYI_XXX = { check_variable = { YYI_second_ascended_advisor_3_portrait = 3 } }
+		}
+
+		YYI_second_fuhrer_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { YYI_second_fuhrer_portrait = 0 compare = not_equals } }	#不是0或大于0，开启领导人的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用领袖的边框
+		}
+
+		# ===== 顾问 1 框架（固定已任命框） =====
+		YYI_second_ascended_advisor_1_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { YYI_second_ascended_advisor_1_portrait = 0 compare = not_equals } }	#不是0或大于0，开启顾问的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用顾问的边框
+		}
+
+		# ===== 顾问 2 框架 =====
+		YYI_second_ascended_advisor_2_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { YYI_second_ascended_advisor_2_portrait = 0 compare = not_equals } }	#不是0或大于0，开启顾问的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用顾问的边框
+		}
+
+		# ===== 顾问 3 框架 =====
+		YYI_second_ascended_advisor_3_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { YYI_second_ascended_advisor_3_portrait = 0 compare = not_equals } }	#不是0或大于0，开启顾问的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用顾问的边框
+		}
+	}
+}
+
+#在国策中增加以下代码启用核心圈，x为国策内在左还是右，y是上还是下，x正值往右，y正值往上。
+inlay_window = {
+	id = YYI_second_inner_circle_inlay_window
+	position = {
+		x = 0
+		y = 0
+	}
+}
+
+#动态本地化（脚本本地化）
+#位于common\scripted_localisation
+
+# ===== 领袖称谓 =====
+defined_text = {
+	name = GetYYISecondFuhrerTitleName	#领袖称号，原版是最高领袖。直接显示、固定显示，如果想进行判定，需要trigger判定变量
+	text = {
+		localization_key = YYI_second_fuhrer_title_text	#本地化键，需要自己写本地化名字，本地化id必须一样。
+	}
+}
+
+# ===== 领袖姓名 =====
+defined_text = {
+	name = GetYYISecondFuhrerName	#变量也可ROOT.GetLeader，意思是本国领导人名字。本地化键必须是[ROOT.GetLeader]。
+	text = {
+		localization_key = YYI_second_fuhrer_name_text
+	}
+}
+# ===== 领袖人物描述 =====
+defined_text = {
+	name = GetYYISecondFuhrerDesc	#个人新加的，想鼠标移动到领袖那里有什么描述可以用。
+	text = {
+		localization_key = YYI_second_fuhrer_desc_text
+	}
+}
+
+# ===== 领袖特质描述 =====
+defined_text = {
+	name = GetYYISecondFuhrerTrait	#个人新加的，领袖特质效果描述，原版领袖无特质也就是没有任何效果，看个人想不想用。
+	text = {
+		trigger = {
+			has_idea = YYI_second_fuhrer_trait	#判定有没有这个民族精神
+		}
+		localization_key = idea_desc|YYI_second_fuhrer_trait	#本质上是隐藏的民族精神，idea_desc|精神引用|后面的民族精神，id必须是已有的民族精神，有没有这个民族精神都会显示其效果。
+	}
+}
+
+# ===== 领袖特质名（精神名） =====
+defined_text = {
+	name = GetYYISecondFuhrerTraitName	#个人新加的，领袖特质名
+	text = {
+		trigger = {
+			has_idea = YYI_second_fuhrer_trait
+		}
+		localization_key = YYI_second_fuhrer_trait	#本地化键变成民族精神的本地化
+	}
+}
+
+# ===== 顾问槽1姓名 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorName1
+	#下面覆盖上面，人话就是越往下的text优先级越高。
+	#此变量判定和核心圈人物立绘定义里的是一样
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 0 }	#如果顾问槽当前顾问是无
+		}
+		localization_key = empty_keyy #那么顾问名字是无	  原版可能有empty_key这个空本地化，为了兼容性可以新建个空本地化。
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 1 }	#如果顾问槽当前顾问是顾问1
+		}
+		localization_key = YYI_second_advisor_1_name #那么顾问名字是顾问1，此本地化键用了$YYI_second_advisor_1_name$，所以会自动显示YYI_second_advisor_1_name的本地化内容，也就是神1
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 2 }	#如果顾问槽当前顾问是顾问2
+		}
+		localization_key = YYI_second_advisor_2_name #那么顾问名字是顾问2，此本地化键用了$YYI_second_advisor_2_name$，所以会自动显示YYI_second_advisor_2_name的本地化内容，也就是神2
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 3 }	#如果顾问槽当前顾问是顾问3
+		}
+		localization_key = YYI_second_advisor_3_name #那么顾问名字是顾问3，此本地化键用了$YYI_second_advisor_3_name$，所以会自动显示YYI_second_advisor_3_name的本地化内容，也就是神3
+	}
+	#想要多少人就写多少人，复制粘贴改一下数字就行
+}
+
+# ===== 顾问2名 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorName2
+	#同样的逻辑，只是顾问框从1变顾问2
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 1 }
+		}
+		localization_key = YYI_second_advisor_1_name
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 2 }
+		}
+		localization_key = YYI_second_advisor_2_name
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 3 }
+		}
+		localization_key = YYI_second_advisor_3_name
+	}
+}
+
+# ===== 顾问3名） =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorName3
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 1 }
+		}
+		localization_key = YYI_second_advisor_1_name
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 2 }
+		}
+		localization_key = YYI_second_advisor_2_name
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 3 }
+		}
+		localization_key = YYI_second_advisor_3_name
+	}
+}
+
+# ===== 顾问1 特质效果描述 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorTrait1
+	#对应的顾问特质描述，本质是隐藏民族精神，如果想和原版德国一样升级特质，那么需要将民族精神id写上。
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 1 }
+			has_idea = YYI_second_advisor_1_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_1_trait	#顾问1，并且是有顾问1这个隐藏的民族精神，那么读取此民族精神效果
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 2 }
+			has_idea = YYI_second_advisor_2_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 3 }
+			has_idea = YYI_second_advisor_3_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问2 特质描述 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorTrait2
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 1 }
+			has_idea = YYI_second_advisor_1_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_1_trait	#顾问2，并且是有顾问3这个隐藏的民族精神，那么读取此民族精神效果
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 2 }
+			has_idea = YYI_second_advisor_2_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 3 }
+			has_idea = YYI_second_advisor_3_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 3 · 特质描述 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorTrait3
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 1 }
+			has_idea = YYI_second_advisor_1_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_1_trait	#顾问3，并且是有顾问3这个隐藏的民族精神，那么读取此民族精神效果
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 2 }
+			has_idea = YYI_second_advisor_2_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 3 }
+			has_idea = YYI_second_advisor_3_trait
+		}
+		localization_key = idea_desc|YYI_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 1 特质名 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorTraitName1
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 1 }
+			has_idea = YYI_second_advisor_1_trait
+		}
+		localization_key = YYI_second_advisor_1_trait	#顾问1，并且是有顾问1这个隐藏的民族精神，那么本地化键是这个民族精神名字
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 2 }
+			has_idea = YYI_second_advisor_2_trait
+		}
+		localization_key = YYI_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_1_portrait = 3 }
+			has_idea = YYI_second_advisor_3_trait
+		}
+		localization_key = YYI_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 2 · 特质名 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorTraitName2
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 1 }
+			has_idea = YYI_second_advisor_1_trait
+		}
+		localization_key = YYI_second_advisor_1_trait	#顾问2，并且是有顾问2这个隐藏的民族精神，那么本地化键是这个民族精神名字
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 2 }
+			has_idea = YYI_second_advisor_2_trait
+		}
+		localization_key = YYI_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_2_portrait = 3 }
+			has_idea = YYI_second_advisor_3_trait
+		}
+		localization_key = YYI_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 3 · 特质名 =====
+defined_text = {
+	name = GetYYISecondAscendedAdvisorTraitName3
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 1 }
+			has_idea = YYI_second_advisor_1_trait
+		}
+		localization_key = YYI_second_advisor_1_trait	#顾问2，并且是有顾问2这个隐藏的民族精神，那么本地化键是这个民族精神名字
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 2 }
+			has_idea = YYI_second_advisor_2_trait
+		}
+		localization_key = YYI_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { YYI_second_ascended_advisor_3_portrait = 3 }
+			has_idea = YYI_second_advisor_3_trait
+		}
+		localization_key = YYI_second_advisor_3_trait
+	}
+}
+
+#民族精神，位于common\ideas
+### 核心圈 · 隐藏占模民族精神 ###
+### 为什么要写隐藏的民族精神？因为核心圈中显示的效果本质是通过idea_desc|xxx，读取目标民族精神。放到游戏中的结果就是：获得XXX，其效果为：
+#核心圈民族精神
+##政治点数获取系数 = 20%
+
+ideas = {
+	hidden_ideas = {
+
+		# 顾问特质一
+		YYI_second_advisor_1_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon
+			modifier = {
+				political_power_factor = 0.2 #政治点数获取系数
+			}
+		}
+
+		# 顾问特质二
+		YYI_second_advisor_2_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon
+			modifier = {
+				political_power_factor = 0.2 #政治点数获取系数
+			}
+		}
+
+		# 顾问特质三
+		YYI_second_advisor_3_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon
+			modifier = {
+				political_power_factor = 0.2 #政治点数获取系数
+			}
+		}
+
+		# 领袖特质
+		YYI_second_fuhrer_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon
+			modifier = {
+				political_power_factor = 0.2 #政治点数获取系数
+			}
+		}
+	}
+}
+
+
+#触发动作
+#我怎么写代码去上顾问？
+#在历史档、开局钩子、或其他方式初始化变量
+
+#顾问都没有
+set_variable = {
+	YYI_second_ascended_advisor_1_portrait = 0
+}
+set_variable = {
+	YYI_second_ascended_advisor_2_portrait = 0
+}
+set_variable = {
+	YYI_second_ascended_advisor_3_portrait = 0
+}
+
+#领导人没上核心圈。如果你想开局就上，那么都设为1
+set_variable = {
+	YYI_second_fuhrer_portrait = 0
+}
+set_variable = {
+	YYI_second_fuhrer_frame = 0
+}
+
+#以下是例子，例如我想按顾问槽1上顾问1，槽2上顾问2，槽3上顾问3，那么可以通过if和else_if判定变量。
+#可以用提示工具显示大致效果，这适合国策、决议等可视化完成效果的触发效果。
+custom_effect_tooltip = YYI_inner_circle_advisor_will_work_tt
+custom_effect_tooltip = YYI_second_advisor_1_name_tt
+show_ideas_tooltip = YYI_second_advisor_1_trait
+custom_effect_tooltip = YYI_second_advisor_2_name_tt
+show_ideas_tooltip = YYI_second_advisor_2_trait
+custom_effect_tooltip = YYI_second_advisor_3_name_tt
+show_ideas_tooltip = YYI_second_advisor_3_trait
+hidden_effect = {	#隐藏触发效果
+	if = {
+		limit = {
+			check_variable = {
+				YYI_second_ascended_advisor_1_portrait = 0
+			}
+		}
+		set_variable = {
+			YYI_second_ascended_advisor_1_portrait = 1
+		}
+		add_ideas = YYI_second_advisor_1_trait	#获取对应顾问的民族精神，这样动态本地化会正常显示特质名以及特质效果
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				YYI_second_ascended_advisor_2_portrait = 0
+			}
+		}
+		set_variable = {
+			YYI_second_ascended_advisor_2_portrait = 2
+		}
+		add_ideas = YYI_second_advisor_2_trait
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				YYI_second_ascended_advisor_3_portrait = 0
+			}
+		}
+		set_variable = {
+			YYI_second_ascended_advisor_3_portrait = 3
+		}
+		add_ideas = YYI_second_advisor_3_trait
+	}
+}
+
+#领袖你如果不想手动给效果，想直接就有初始特质的话，可以在国家历史档中直接增加领袖的民族精神
+add_ideas = YYI_second_fuhrer_trait	#获得领袖特质的民族精神
+
+
+#本地化，位于localisation\simp_chinese\xx.yml
+l_simp_chinese:
+ empty_keyy: "" #空本地化，用于顾问槽无人物
+ YYI_second_inner_circle_title_text: "诸神"	#核心圈是什么名，如原版是核心集团。
+ YYI_second_fuhrer_name_text: "太初·赛丽亚"	#领袖是什么名，此本地化键可用[ROOT.GetLeader]去直接显示本国当前领导人名字。
+ YYI_second_fuhrer_title_text: "庇护者"	#领袖称号是什么名，原版是最高领袖
+ YYI_second_fuhrer_trait: "庇护"	#领袖什么特质名
+
+ YYI_second_fuhrer_tooltip: "[GetYYISecondFuhrerTitleName]§Y[GetYYISecondFuhrerName]§!"	#提示工具，可用于各种判定、执行效果提示当前领导人是谁。目前的意思是，当前领导人是：庇护者 黄 太初·赛丽亚 字。
+ YYI_second_fuhrer_desc_text: "§Y[GetYYISecondFuhrerName]§!在$YYI_second_inner_circle_title_text$中为§Y[GetYYISecondFuhrerTitleName]§!，她会为我们提供国家修正。"	#领导人背景描述，可用于增加代入感。
+
+ YYI_second_ascended_advisor_1_name_text: "§Y[GetYYISecondAscendedAdvisorName1]§!"
+ YYI_second_ascended_advisor_2_name_text: "§Y[GetYYISecondAscendedAdvisorName2]§!"
+ YYI_second_ascended_advisor_3_name_text: "§Y[GetYYISecondAscendedAdvisorName3]§!"
+
+ # 顾问姓名本地化键，有几个人就写几个名字，本地化键id看你动态本地化键指定的是哪个。
+ YYI_second_advisor_1_name: "神一"
+ YYI_second_advisor_2_name: "神二"
+ YYI_second_advisor_3_name: "神三"
+
+ # 隐藏民族精神
+ YYI_second_advisor_1_trait: "一特质名"
+ YYI_second_advisor_2_trait: "二特质名"
+ YYI_second_advisor_3_trait: "三特质名"
+
+ #执行内容提示工具
+ YYI_inner_circle_advisor_will_work_tt: "会按照以下顺序安排顾问\n§Y[GetYYISecondAscendedAdvisorName1]§!\n§Y[GetYYISecondAscendedAdvisorName2]§!\n§Y[GetYYISecondAscendedAdvisorName3]§!"
+ YYI_second_advisor_1_name_tt: "§Y如果$YYI_second_advisor_1_name$成为顾问§!，我们将获得以下效果\n"
+ YYI_second_advisor_2_name_tt: "\n\n§Y如果$YYI_second_advisor_2_name$成为顾问§!，我们将获得以下效果\n"
+ YYI_second_advisor_3_name_tt: "\n\n§Y如果$YYI_second_advisor_3_name$成为顾问§!，我们将获得以下效果\n"
+
+
+### 定义立绘 ###
+#位于interface\xx.gfx。准备像素156x210的图片，格式png、jpg、dds都行，最好是png。
+spriteTypes = {
+	spriteType = {
+		name = "GFX_YYI_XXX"	#gfx名字，必须有GFX_开头，gfx名字必须也写进核心圈定义里才能让核心圈使用。
+		texturefile = "gfx/leaders/GUI/YYI_XXX.png"	#图片所在路径
+	}
+}
