@@ -36,6 +36,8 @@
 
 ## 三、实践工程：SOV-GUI/（苏联国防委员会 GKO）
 
+> 当前 [`SOV-GUI/`](./SOV-GUI/) 已更新为本地最新进度；更新前的初版完整保留在 [`旧版本/SOV-GUI/`](./旧版本/SOV-GUI/)，未删除，仅作旧版本对照归档。
+
 [`SOV-GUI/`](./SOV-GUI/) 是一个**完整 Mod 文件夹**（根目录有 `descriptor.mod`，`supported_version = "1.20.*"`），把教程的 YYI 示例落地为苏联（SOV）版本：
 
 - **3 名领袖**：斯大林、托洛茨基、布哈林（含各自称号与背景描述）；
@@ -69,12 +71,15 @@ hoi4-core-circle-tutorial/
     │   ├── ideas/                                   # 隐藏占模民族精神（领袖 / 顾问特质）
     │   ├── national_focus/soviet.txt                 # 苏联国策树（在原版基础上接入核心圈）
     │   ├── on_actions/                               # on_daily_SOV 自动同步钩子
-    │   └── scripted_localisation/                   # 动态本地化 defined_text
+    │   ├── scripted_localisation/                   # 动态本地化 defined_text
+    │   └── 国策改了啥.txt                             # 国策修改备注
     ├── events/                                      # 就任事件
     ├── gfx/                                         # 领袖 / 顾问立绘与决议分类图
-    ├── history/countries/                           # 苏联历史档（初始化核心圈变量）
     ├── interface/                                   # SOVGKOGUI.gui / SOVGKOGUI.gfx
-    └── localisation/simp_chinese/                   # 简体中文本地化（UTF-8 BOM）
+    ├── localisation/simp_chinese/                   # 简体中文本地化（UTF-8 BOM）
+    └── 核心圈速成教程（默认启用领袖为顾问槽）.txt     # 模组内附教程副本
+旧版本/
+└── SOV-GUI/                                         # 旧版实践工程归档（2026-12-17 初版，原样保留）
 ```
 
 ## 五、移植到其他国家（速查）

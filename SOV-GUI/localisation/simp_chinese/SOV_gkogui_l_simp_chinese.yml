@@ -52,8 +52,12 @@
 	SOV_second_advisor_3_name_tt: "\n如果$SOV_second_advisor_3_name$成为顾问，我们将获得以下效果\n"
 
 	SOV_gko_category: "[getsovgko]"
-	SOV_gko_category_desc: "国防委员会(осударственный комитет обороны，ГКО/GKO)也译国家国防委员，是苏联在卫国战争（1941–1945）期间设立的战时最高非常权力机关，掌握全国军事、政治、经济的全部权力，其决议具有法律效力，任何机关和公民都必须无条件执行。它是一个非常时期的超级内阁，凌驾于人民委员会（政府）、党中央和最高苏维埃主席团之上。"
+	SOV_gko_category_desc: "[getjueyidesc]"
 	SOV_kkke_decision: "启用[getsovgko]"
+
+	SOV_gko_category_desc_s_text: "§Y[getsovgko]§!是斯大林在卫国战争期间设立的战时最高非常权力机关，掌握全国军事、政治、经济的全部权力，其决议具有法律效力，任何机关和公民都必须无条件执行。它是一个非常时期的超级内阁，凌驾于人民委员会（政府）、党中央和最高苏维埃主席团之上。"
+	SOV_gko_category_desc_t_text: "§Y[getsovgko]§!是托洛茨基以革命军事委员会为核心建立的最高军事统帅机关，执掌红军的战略指挥、武装扩编、兵员动员与军事工业调配，军令由军委统一下达并统帅各方面军与武装力量。它以不断革命为信条，将革命火焰向外输出，统筹武装力量的建设与对外颠覆行动，是红军在革命与战争时期的最高司令部。"
+	SOV_gko_category_desc_b_text: "§Y[getsovgko]§!是布哈林主持的劳动与国防委员会，统筹工农业生产、物资调配、合作社与工会协调，兼顾民生保障与国防生产计划。它以工农联盟和新经济政策为纲领，在和平建设与国防需求之间寻求平衡，负责调配全国经济资源以支撑红军与国民经济，是经济建设与国防事务相协调的最高权力机关。"
 
 	# ===== 三顾问任命·自动 mission 任务（核心圈解锁即同时激活，三任务并行、互不互斥；均为不可手动取消的任务）=====
 	SOV_gko_appoint_zhukov_decision: "任命§Y$SOV_second_advisor_1_name$§!为[getsovgko]顾问"
@@ -74,9 +78,9 @@
 	SOV_gko_appoint_voroshilov_decision: "任命§Y$SOV_second_advisor_2_name$§!为[getsovgko]顾问"
 	SOV_gko_appoint_voroshilov_decision_desc: "§Y$SOV_second_advisor_2_name$§!（§Y$SOV_second_advisor_2_trait$§!）代表老近卫军的守势传统。\n§G核心圈成立后，本任务将与其他顾问任务同时自动下达，进入 §Y100 天§! 倒计时；任务无法手动取消。§!\n在 §Y100 天§! 内，若我国§Y陆军经验达到 10 点以上§!（判定为陆军经验大于 9），任务将提前完成，伏罗希洛夫正式进入国防委员会，为我们带来陆军防御、堑壕等级、步兵增援与陆军经验方面的加成；随后在任命事件中确认，将§Y消耗 10 点陆军经验§!。\n若 §Y100 天§! 到期仍未达到要求，任命将§R失败并永久锁定§!，$SOV_second_advisor_2_name$§!无法再通过本任务就任。\n§G三位顾问的任务并行进行、互不冲突。§!"
 
-	# ===== 贝利亚任命·自动 mission 任务（130天内偏执度/政治点达标提前完成）=====
+	# ===== 贝利亚任命·自动 mission 任务（130天内偏执度/站队国策达标提前完成）=====
 	SOV_gko_appoint_beriya_decision: "任命§Y$SOV_second_advisor_3_name$§!为[getsovgko]顾问"
-	SOV_gko_appoint_beriya_decision_desc: "§Y$SOV_second_advisor_3_name$§!（§Y$SOV_second_advisor_3_trait$§!）执掌内务与情报系统。\n§G核心圈成立后，本任务将与其他顾问任务同时自动下达，进入 §Y130 天§! 倒计时；任务无法手动取消。§!\n在 §Y130 天§! 内满足以下任一条件，任务将提前完成，贝利亚正式进入国防委员会，为我们带来反间谍、情报网、稳定度、占领区控制与政治点数方面的加成：\n§Y· 斯大林线且政治偏执度系统已启用：政治偏执度超过 50§!（确认任命后将§Y降低 30 点偏执度§!）；\n§Y· 托洛茨基/布哈林线，或斯大林线但偏执度系统未启用：政治点数达到 110 以上§!（确认任命后将§Y消耗 110 政治点§!）。\n若 §Y130 天§! 到期仍未满足条件，任命将§R失败并永久锁定§!，$SOV_second_advisor_3_name$§!无法再通过本任务就任。\n§G三位顾问的任务并行进行、互不冲突。§!"
+	SOV_gko_appoint_beriya_decision_desc: "§Y$SOV_second_advisor_3_name$§!（§Y$SOV_second_advisor_3_trait$§!）执掌内务与情报系统。\n§G核心圈成立后，本任务将与其他顾问任务同时自动下达，进入 §Y130 天§! 倒计时；任务无法手动取消。§!\n在 §Y130 天§! 内满足以下任一条件，任务将提前完成，贝利亚正式进入国防委员会，为我们带来反间谍、情报网、稳定度、占领区控制与政治点数方面的加成：\n§Y· 斯大林线且政治偏执度系统已启用：政治偏执度超过 50§!（确认任命后将§Y降低 30 点偏执度§!）；\n§Y· 斯大林线但偏执度系统未启用：不再另设门槛，领袖为斯大林即满足§!（确认任命后将§Y消耗 110 政治点§!）；\n§Y· 托洛茨基线（左翼反对派）：必须已完成“左翼反对派”国策§!（确认任命后将§Y消耗 110 政治点§!）；\n§Y· 布哈林线（右翼反对派）：必须已完成“右翼反对派”国策§!（确认任命后将§Y消耗 110 政治点§!）。\n若 §Y130 天§! 到期仍未满足条件，任命将§R失败并永久锁定§!，$SOV_second_advisor_3_name$§!无法再通过本任务就任。\n§G三位顾问的任务并行进行、互不冲突。§!"
 
 	# ===== 伏罗希洛夫任命·完成/失败事件 =====
 	SOV_gko_voroshilov.1.t: "伏罗希洛夫就任国防委员会顾问"
@@ -131,5 +135,30 @@
 
 	# ===== 贝利亚就任后 · 自动推进国策任务（SOV_gko_auto_focus_1_mission）=====
 	# 注意：下面两处 $SOV_GKO_AUTO_FOCUS_1$ 是“国策名引用”，填真实国策 ID 时要把占位 ID 一并替换（与事件/决议里的 ID 相同）。
-	SOV_gko_auto_focus_1_mission: "§Y正在自动推进国策：$SOV_GKO_AUTO_FOCUS_1$§!"
-	SOV_gko_auto_focus_1_mission_desc: "贝利亚就任后，国防委员会将自动推进国策 §Y$SOV_GKO_AUTO_FOCUS_1$§!。\n本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将自动完成该国策§!并结算其效果，随后自动开始下一个国策。\n可在任务列表查看当前正在推进的国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_1_mission: "§Y正在推进国策：$SOV_the_comintern$§!"
+	SOV_gko_auto_focus_1_mission_desc: "贝利亚就任后，国防委员会将自动推进国策 §Y$SOV_the_comintern$§!。\n本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成该国策§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+
+	SOV_gko_auto_focus_2_mission: "§Y正在推进国策：$SOV_send_military_advisors_to_spain$§!"
+	SOV_gko_auto_focus_2_mission_desc: "贝利亚就任后，国防委员会将自动推进国策 §Y$SOV_send_military_advisors_to_spain$§!。\n本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成该国策§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+
+	# ===== 伏罗希洛夫线 · 自动推进国策任务（.02 链）=====
+	SOV_gko_auto_focus_voroshilov_1_mission: "§Y正在推进国策：$SOV_found_the_pcdi$§!"
+	SOV_gko_auto_focus_voroshilov_1_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_found_the_pcdi$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_voroshilov_2_mission: "§Y正在推进国策：$SOV_strengthen_the_mobilization_plan$§!"
+	SOV_gko_auto_focus_voroshilov_2_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_strengthen_the_mobilization_plan$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_voroshilov_3_mission: "§Y正在推进国策：$SOV_military_engineering_university$§!"
+	SOV_gko_auto_focus_voroshilov_3_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_military_engineering_university$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+
+	# ===== 朱可夫/伏罗希洛夫并行线 · 自动推进国策任务（.03 链）=====
+	SOV_gko_auto_focus_voroshilov_4_mission: "§Y正在推进国策：$SOV_the_molotov_line$§!"
+	SOV_gko_auto_focus_voroshilov_4_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_the_molotov_line$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_voroshilov_5_mission: "§Y正在推进国策：$SOV_protect_the_white_sea_baltic_canal$§!"
+	SOV_gko_auto_focus_voroshilov_5_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_protect_the_white_sea_baltic_canal$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_voroshilov_6_mission: "§Y正在推进国策：$SOV_impregnable_forts$§!"
+	SOV_gko_auto_focus_voroshilov_6_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_impregnable_forts$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_zhukov_1_mission: "§Y正在推进国策：$SOV_improve_the_stalin_line$§!"
+	SOV_gko_auto_focus_zhukov_1_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_improve_the_stalin_line$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_zhukov_2_mission: "§Y正在推进国策：$SOV_far_east_fortification$§!"
+	SOV_gko_auto_focus_zhukov_2_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_far_east_fortification$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"
+	SOV_gko_auto_focus_zhukov_3_mission: "§Y正在推进国策：$SOV_the_defense_of_moscow$§!"
+	SOV_gko_auto_focus_zhukov_3_mission_desc: "本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将强制完成国策 §Y$SOV_the_defense_of_moscow$§!，不可再手动点选。\n§G条件达标时发放对应奖励§!；若条件未达成，国策仍被强制完成，但§R不发放任何奖励§!，作为一次考核落空。\n可在任务列表查看当前国策与剩余时间，国策树中对应国策会高亮显示。"

@@ -1,0 +1,26 @@
+SOV_gko_category = {
+    allowed = {
+        original_tag = SOV
+    }
+    priority = 999
+    icon = generic_war
+    picture = GFX_gko_decision_cat_picture_soviet_comecon
+    visible_when_empty = no
+    visible = {
+        has_capitulated = no
+        has_global_flag = SOV_skogui_on
+    }
+}
+
+SOV_debug_category = {
+    allowed = {
+        original_tag = SOV
+    }
+    priority = 999
+    icon = generic_war
+    picture = GFX_gko_decision_cat_picture_soviet_comecon
+    visible_when_empty = no
+    visible = {
+        is_debug = yes
+    }
+}

@@ -1,4 +1,4 @@
-﻿### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_POLITICAL}
 ### search_filters = {FOCUS_FILTER_RESEARCH}
 ### search_filters = {FOCUS_FILTER_INDUSTRY}
 ### search_filters = {FOCUS_FILTER_STABILITY}
@@ -28,7 +28,6 @@ focus_tree = {
 
 	continuous_focus_position = { x = 55 y = 1600 }
 
-
 	inlay_window = {
 		id = SOV_second_inner_circle_inlay_window
 		position = {
@@ -57,7 +56,6 @@ focus_tree = {
 
     shortcut = {
         name = SOV_left_opposition_name_path_shortcut
-        # target 必须是真实存在的国策 id：托派入口是 SOV_the_left_opposition（原误写 SOV_left_opposition_name，该 id 不存在会导致整张卡不渲染）
         target = SOV_the_left_opposition
         scroll_wheel_factor = 0.869
         trigger = {
@@ -75,7 +73,6 @@ focus_tree = {
 
     shortcut = {
         name = SOV_right_opposition_name_path_shortcut
-        # target 必须是真实存在的国策 id：布哈林派入口是 SOV_the_right_opposition（原误写 SOV_right_opposition_name，不存在则卡片不渲染）
         target = SOV_the_right_opposition
         scroll_wheel_factor = 0.869
         trigger = {
@@ -152,8 +149,6 @@ focus_tree = {
 
 	shortcut = {
         name = SOV_finish_the_five_year_plan_default_path_shortcut
-        # target 真实 id 是 SOV_finish_the_five_year_plan（原误写 ..._default，不存在则卡片不渲染）；
-        # 注意：该国策自身还有两个前置（SOV_infrastructure_effort_nsb、SOV_heavy_industry）和工厂数 available 条件，未满足时卡片能显示但点进去国策不可选。
         target = SOV_finish_the_five_year_plan
         scroll_wheel_factor = 0.869
         trigger = {
@@ -1358,13 +1353,13 @@ focus_tree = {
 			num_subjects > 0
 			NOT = { has_completed_focus = SOV_curtailment_of_the_collective_farms }
 		}
-
+		
 		bypass = {
 			IF = {
 				limit = {
 					has_dlc = "No Compromise, No Surrender"
 				}
-				has_completed_focus = SOV_curtailment_of_the_collective_farms
+				has_completed_focus = SOV_curtailment_of_the_collective_farms 
 			}
 			ELSE = {
 				hidden_trigger = {
@@ -2293,7 +2288,23 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_AIR_XP}
 
 		completion_reward = {
-			air_experience = 50
+			if = {#CA
+				limit = {
+					has_subdoctrine_in_track = fighter_aircraft
+					has_subdoctrine_in_track = strike_aircraft
+					has_subdoctrine_in_track = medium_aircraft
+					has_subdoctrine_in_track = heavy_aircraft
+				}
+				add_mastery_bonus = {
+					name = SOV_transpolar_flights
+					bonus = 0.1
+					days = 60
+					folder = air
+				}
+			}
+			else = {
+				air_experience = 50
+			}
 		}
 	}
 
@@ -2626,6 +2637,7 @@ focus_tree = {
 				if = {
 					limit = {
 						has_dlc = "By Blood Alone"
+						is_ai = no#CA
 					}
 					create_equipment_variant = {
 						name = "U-2" #
@@ -2710,7 +2722,25 @@ focus_tree = {
 			add_to_variable = { SOV_soviet_airforce_air_fuel_consumption_factor = 0.1 }
 			custom_effect_tooltip = SOV_intensify_pilot_training_program_ns_tt
 
-			air_experience = 50
+			#air_experience = 50
+			add_ace = {#CA
+				name = Ivan
+				surname = Kozhedub
+				callsign = "Falcon"
+				type = fighter_unique
+			}
+			add_ace = {
+				name = Aleksandr
+				surname = Pokryshkin
+				callsign = "Sasha"
+				type = fighter_unique
+			}
+			add_ace = {
+				name = Grigory
+				surname = Rechkalov
+				callsign = "Grisha"
+				type = fighter_unique
+			}
 		}
 	}
 
@@ -2731,6 +2761,11 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_AIR_XP}
 
 		completion_reward = {
+			unlock_decision_tooltip = SOV_aviation_institute_fighter#CA
+			unlock_decision_tooltip = SOV_aviation_institute_strike
+			unlock_decision_tooltip = SOV_aviation_institute_medium
+			unlock_decision_tooltip = SOV_aviation_institute_heavy
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_to_variable = { SOV_soviet_airforce_air_accidents_factor = -0.25 }
 			add_to_variable = { SOV_soviet_airforce_air_weather_penalty = -0.1 }
 			add_to_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0.05 }
@@ -2747,7 +2782,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SOV_increase_aircraft_production
-		cost = 10
+		cost = 5#CA
 
 		mutually_exclusive = { focus = SOV_long_range_aircraft }
 
@@ -2761,10 +2796,10 @@ focus_tree = {
 			add_to_variable = { SOV_soviet_airforce_air_cas_present_factor = 0.1 }
 			custom_effect_tooltip = SOV_ground_support_ns_tt
 
-			add_tech_bonus = {
+			add_tech_bonus = {#CA
 				name = SOV_ground_support
-				bonus = 0.75
-				uses = 2
+				bonus = 0.5
+				uses = 1
 				category = light_fighter
 				category = cas_bomber
 			}
@@ -2779,7 +2814,7 @@ focus_tree = {
 		x = 0
 		y = 1
 		relative_position_id = SOV_intensify_pilot_training_program
-		cost = 10
+		cost = 5#CA
 
 		mutually_exclusive = { focus = SOV_ground_support }
 
@@ -2793,10 +2828,10 @@ focus_tree = {
 			add_to_variable = { SOV_soviet_airforce_strategic_bomb_visibility = -0.1 }
 			custom_effect_tooltip = SOV_long_range_aircraft_ns_tt
 
-			add_tech_bonus = {
+			add_tech_bonus = {#CA
 				name = SOV_long_range_aircraft
-				bonus = 0.75
-				uses = 2
+				bonus = 0.5
+				uses = 1
 				category = cat_heavy_fighter
 				category = tactical_bomber
 				category = cat_strategic_bomber
@@ -2825,11 +2860,11 @@ focus_tree = {
 			add_to_variable = { SOV_soviet_airforce_air_mission_efficiency = 0.1 } 
 			custom_effect_tooltip = SOV_the_modern_war_in_the_skies_ns_tt
 
-			air_experience = 50
+			#air_experience = 50
 
 			add_breakthrough_progress = {
 				specialization = specialization_air
-				value = 0.5
+				value = 1
 			}
 		}
 	}
@@ -4440,7 +4475,7 @@ focus_tree = {
 					category = infantry_weapons
 				}
 			}
-
+			
 			219 = {
 				if = {
 					limit = {
@@ -4498,6 +4533,7 @@ focus_tree = {
 			if = {
 				limit = {
 					has_dlc = "No Step Back"
+					is_ai = no#CA
 				}
 				#T-34 tank template
 				if = {
@@ -4717,6 +4753,7 @@ focus_tree = {
 			if = {
 				limit = {
 					has_dlc = "No Step Back"
+					is_ai = no#CA
 				}
 				#SU-85/100 tank template (AT)
 				if = {
@@ -5096,7 +5133,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_MANPOWER}
 
 		completion_reward = {
-			custom_effect_tooltip = modify_the_red_army_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt
 			add_to_variable = { SOV_the_red_army_mobilization_speed = 0.05 tooltip = mobilization_speed_tt}
 			add_to_variable = { SOV_the_red_army_conscription_factor = 0.03 tooltip = conscription_factor_tt }
 			add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 tooltip = land_mastery_gain_factor_tt }
@@ -5104,6 +5141,8 @@ focus_tree = {
 			#Need for tooltip
 			set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
 			multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+
+			hidden_effect = { CA_use_my_red_army_DM = yes }#CA
 
 		}
 	}
@@ -5149,6 +5188,15 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_RESEARCH}
 
 		completion_reward = {
+			add_tech_bonus = {#CA
+				name = SOV_leningrad_polytechnical_institute
+				#ahead_reduction = 2
+				bonus = 0.5
+				uses = 1
+				category = industry
+				category = electronics
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_research_slot = 1
 		}
 	}
@@ -6530,7 +6578,7 @@ focus_tree = {
 		search_filters = {}
 
 		completion_reward = {
-			custom_effect_tooltip = modify_the_red_army_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt
 			add_to_variable = { SOV_the_red_army_army_org_factor = 0.05 tooltip = army_org_factor_tt }
 			if = {
 				limit = {
@@ -6543,7 +6591,9 @@ focus_tree = {
 				set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
 				multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 			add_ideas = SOV_rehabilitated_military_ns
+			hidden_effect = { CA_use_my_red_army_DM = yes }#CA
 		}
 	}
 
@@ -6579,10 +6629,13 @@ focus_tree = {
 				remove_ideas = SOV_military_reorganization_ns
 			}
 
-			add_to_variable = { SOV_the_red_army_unit_infantry_design_cost_factor = -0.1 }
-			add_to_variable = { SOV_the_red_army_unit_artillery_brigade_design_cost_factor = -0.1 }
-			custom_effect_tooltip = SOV_military_reorganization_ns_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt #CA
+			add_to_variable = { SOV_the_red_army_unit_infantry_design_cost_factor = -0.1 tooltip = CA_SOV_unit_infantry_design_cost_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_unit_artillery_brigade_design_cost_factor = -0.1 tooltip = unit_artillery_brigade_design_cost_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_experience_gain_infantry_combat_factor = 0.10 tooltip = CA_SOV_experience_gain_infantry_combat_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_experience_gain_artillery_combat_factor = 0.10 tooltip = experience_gain_artillery_combat_factor_tt } #CA
 
+			custom_effect_tooltip = generic_skip_one_line_tt
 			army_experience = 50
 			add_command_power = 25
 		}
@@ -6669,6 +6722,7 @@ focus_tree = {
 				#this should be the positive of whatever the negative mastery lsos is, only used for tooltip
 				add_to_variable = { SOV_the_red_army_mastery_loss_factor = SOV_the_red_army_mastery_loss_factor_inverted tooltip = land_mastery_gain_factor_tt } 
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
 
 			unlock_decision_tooltip = SOV_order_227
 			custom_effect_tooltip = SOV_lessons_of_war_unlock_military_operations_tt
@@ -6687,6 +6741,11 @@ focus_tree = {
 					}
 					remove_unit_leader_trait =  trait_SOV_cowed_by_stalin_navy
 				}
+				if = {#CA
+					limit = { is_ai = yes }
+					activate_decision = SOV_order_227
+				}
+				CA_use_my_red_army_DM = yes
 			}
 		}
 	}
@@ -6758,9 +6817,14 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_PROPAGANDA}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_operative_slot  = 1 }
-			custom_effect_tooltip = SOV_organization_of_the_partisans_ns_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt #CA
+			add_to_variable = { SOV_the_red_army_operative_slot = 1 tooltip = operative_slot_tt } #CA
+			add_to_variable = { SOV_the_red_army_resistance_target_on_our_occupied_states = 0.05 tooltip = resistance_target_on_our_occupied_states_tt } #CA
+			add_to_variable = { SOV_the_red_army_resistance_damage_to_garrison_on_our_occupied_states = 0.10 tooltip = resistance_damage_to_garrison_on_our_occupied_states_tt } #CA
+			add_to_variable = { SOV_the_red_army_enemy_truck_attrition_factor = 0.10 tooltip = CA_SOV_enemy_truck_attrition_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_enemy_attrition = 0.05 tooltip = CA_SOV_enemy_attrition_tt } #CA
 
+			custom_effect_tooltip = generic_skip_one_line_tt
 			if = {
 				limit = {
 					has_government = communism
@@ -6830,6 +6894,10 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_PROPAGANDA}
 
 		completion_reward = {
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt #CA
+			add_to_variable = { SOV_the_red_army_army_intel_to_others = -10 tooltip = army_intel_to_others_tt } #CA
+			
+			custom_effect_tooltip = generic_skip_one_line_tt #CA
 			if = {
 				limit = {
 					has_dlc = "La Resistance"
@@ -6871,8 +6939,9 @@ focus_tree = {
 		search_filters = {}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_army_org_regain = 0.1 }
-			custom_effect_tooltip = SOV_barrier_troops_ns_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt #CA
+			add_to_variable = { SOV_the_red_army_army_org_regain = 0.1 tooltip = army_org_regain_tt } #CA
+			add_to_variable = { SOV_the_red_army_org_loss_at_low_org_factor = -0.20 tooltip = SOV_org_loss_at_low_org_factor_tt } #CA
 		}
 	}
 
@@ -6892,10 +6961,11 @@ focus_tree = {
 		search_filters = {}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_cas_damage_reduction = 0.05 }
-			add_to_variable = { SOV_the_red_army_max_dig_in = 5 }
-			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.05 }
-			custom_effect_tooltip = SOV_experts_in_camouflage_ns_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt #CA
+			add_to_variable = { SOV_the_red_army_cas_damage_reduction = 0.05 tooltip = cas_damage_reduction_tt } #CA
+			add_to_variable = { SOV_the_red_army_max_dig_in = 5 tooltip = max_dig_in_tt } #CA
+			add_to_variable = { SOV_the_red_army_dig_in_speed_factor = 0.05 tooltip = dig_in_speed_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_enemy_army_bonus_air_superiority_factor = -0.05 tooltip = CA_SOV_enemy_army_bonus_air_superiority_factor_tt } #CA
 		}
 	}
 
@@ -7086,17 +7156,30 @@ focus_tree = {
 			any_enemy_country = {
 				SOV_is_major_not_original_sov = yes
 			}
-			surrender_progress < 0.05
+			or = {#CA
+				surrender_progress < 0.05
+				any_enemy_country = {
+					casualties_inflicted_by = {
+						opponent = ROOT
+						thousands > 5000
+					}
+				}
+			}
 		}
 		
 		search_filters = {FOCUS_FILTER_ARMY_XP}
 
 		completion_reward = {
-			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.1 }
-			add_to_variable = { SOV_the_red_army_land_doctrine_cost_factor = -0.1 }
-			custom_effect_tooltip = SOV_the_glory_of_the_red_army_ns_tt
+			custom_effect_tooltip = CA_SOV_modify_the_red_army_tt #CA
+			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.1 tooltip = special_forces_cap_tt } #CA
+			#add_to_variable = { SOV_the_red_army_land_doctrine_cost_factor = -0.1 tooltip = land_doctrine_cost_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_army_strength_factor = 0.05 tooltip = army_strength_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_experience_gain_army_unit_factor = 0.10 tooltip = experience_gain_army_unit_factor_tt } #CA
+			add_to_variable = { SOV_the_red_army_org_loss_when_moving = -0.10 tooltip = org_loss_when_moving_tt } #CA
+			add_to_variable = { SOV_the_red_army_breakthrough_factor = 0.10 tooltip = breakthrough_factor_tt } #CA
+			custom_effect_tooltip = generic_skip_one_line_tt
 
-			army_experience = 75
+			#army_experience = 75
 
 			show_unit_leaders_tooltip = SOV_pavel_rybalko
 
@@ -7142,7 +7225,6 @@ focus_tree = {
 		completion_reward = {
 			add_to_variable = { SOV_the_red_army_special_forces_cap = 0.1 }
 			add_to_variable = { SOV_the_red_army_land_doctrine_cost_factor = -0.1 }
-			custom_effect_tooltip = SOV_the_glory_of_the_red_army_ns_tt
 
 			army_experience = 75
 
@@ -7278,9 +7360,6 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA FOCUS_FILTER_STABILITY}
 
 		completion_reward = {
-			country_event = {
-				id = SOV_gkogui_s.1
-			}
 			hidden_effect = {
 				add_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }
 			}
@@ -7394,7 +7473,7 @@ focus_tree = {
 			add_political_power = 25
 
 			SOV_paranoia_high_increase_effect = yes
-
+			
 			#HISTORICAL
 			#Zinovyev
 			if = {
@@ -7470,7 +7549,7 @@ focus_tree = {
 			if = {
 				limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
 				
-				custom_effect_tooltip = modify_the_red_army_tt
+				custom_effect_tooltip = CA_SOV_modify_the_red_army_tt
 				add_to_variable = { SOV_the_red_army_mastery_loss_factor  = -0.05 tooltip = land_mastery_gain_factor_tt }
 
 				#Need for tooltip
@@ -7655,13 +7734,13 @@ focus_tree = {
 		available = {
 			has_country_flag = {
 				flag = SOV_first_moscow_trial_flag
-				days > 175
+				days > 174#CA_SOV
 			}
 			custom_trigger_tooltip = {
 				tooltip = SOV_last_purge_focus_days_tt
 				has_country_flag = {
 					flag = SOV_first_moscow_trial_flag
-					days > 175
+					days > 174#CA_SOV
 				}
 			}
 		}
@@ -7771,7 +7850,7 @@ focus_tree = {
 			if = {
 				limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
 				
-				custom_effect_tooltip = modify_the_red_army_tt
+				custom_effect_tooltip = CA_SOV_modify_the_red_army_tt
 				add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
 
 				#Need for tooltip
@@ -7921,13 +8000,13 @@ focus_tree = {
 		available = {
 			has_country_flag = {
 				flag = SOV_second_moscow_trial_flag
-				days > 175
+				days > 174#CA_SOV
 			}
 			custom_trigger_tooltip = {
 				tooltip = SOV_last_purge_focus_days_military_tt
 				has_country_flag = {
 					flag = SOV_second_moscow_trial_flag
-					days > 175
+					days > 174#CA_SOV
 				}
 			}
 		}
@@ -8009,7 +8088,7 @@ focus_tree = {
 			if = {
 				limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
 				
-				custom_effect_tooltip = modify_the_red_army_tt
+				custom_effect_tooltip = CA_SOV_modify_the_red_army_tt
 				add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
 
 				#Need for tooltip
@@ -8031,13 +8110,13 @@ focus_tree = {
 		available = {
 			has_country_flag = {
 				flag = SOV_trial_of_the_generals_flag
-				days > 175
+				days > 174#CA_SOV
 			}
 			custom_trigger_tooltip = {
 				tooltip = SOV_last_purge_focus_days_rights_tt
 				has_country_flag = {
 					flag = SOV_trial_of_the_generals_flag
-					days > 175
+					days > 174#CA_SOV
 				}
 			}
 		}
@@ -8119,7 +8198,7 @@ focus_tree = {
 			if = {
 				limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
 				
-				custom_effect_tooltip = modify_the_red_army_tt
+				custom_effect_tooltip = CA_SOV_modify_the_red_army_tt
 				add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
 
 				#Need for tooltip
@@ -8185,13 +8264,13 @@ focus_tree = {
 		available = {
 			has_country_flag = {
 				flag = SOV_third_moscow_trial_flag
-				days > 175
+				days > 174#CA_SOV
 			}
 			custom_trigger_tooltip = {
 				tooltip = SOV_last_purge_focus_days_cult_tt
 				has_country_flag = {
 					flag = SOV_third_moscow_trial_flag
-					days > 175
+					days > 174#CA_SOV
 				}
 			}
 			has_completed_focus = SOV_expand_the_agitprop
@@ -8253,6 +8332,7 @@ focus_tree = {
 			if = {
 				limit = {
 					has_dlc = "No Step Back"
+					is_ai = no#CA
 				}
 				# IS-2 tank template
 				if = {
@@ -10464,10 +10544,6 @@ focus_tree = {
 				}
 				custom_effect_tooltip = SOV_coup_detat_success_tt
 				hidden_effect = {
-					# 【已移除】此处原硬编码 country_event = SOV_gkogui_t.1（托洛茨基事件）。
-					# 原因：政变成功后会弹原版 NSB_soviet_communist_civil_war.002 让玩家选择新领袖
-					#       （布哈林/李可夫/季诺维也夫/加米涅夫等），硬编码托派事件会在布哈林等路线误弹。
-					# 现在统一由 common/on_actions/SOV_gko_on_actions.txt 的 on_daily_SOV 按“当前实际领袖”分流弹窗。
 					set_global_flag = SOV_soviet_civil_war_over
 					SOV_remove_paranoia_effect = yes
 					if = {
@@ -10632,7 +10708,7 @@ focus_tree = {
 				NOT = { SOV_nikolay_bukharin = { is_country_leader = yes } }
 			}
 		}
-
+		                
 		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY}
 
 		completion_reward = {
@@ -12659,7 +12735,19 @@ focus_tree = {
 		mutually_exclusive = { focus = SOV_policy_of_individual_security }
 
 		available = {
-
+			
+			if = {#CA_SOV
+				limit = { is_ai = yes }
+				has_war_with_major = no
+			}
+			
+			if = {#CA_SOV
+				limit = {
+					is_ai = yes
+					date > 1943.1.1
+				}
+				always = no
+			}
 		}
 		
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -12885,7 +12973,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SOV_seek_a_defense_pact_with_the_allies
-		cost = 10
+		cost = 5#CA_SOV
 
 		ai_will_do = {
 			factor = 1
@@ -12911,6 +12999,12 @@ focus_tree = {
 		}
 		
 		search_filters = {}
+		select_effect = {#CA_SOV
+			if = {
+				limit = { is_ai = yes }
+           		set_country_flag = Sov_Thunderstorm_plan_eng
+			}
+		}
 
 		completion_reward = {
 			add_timed_idea = { 
@@ -13213,6 +13307,7 @@ focus_tree = {
 				IF = {
 					limit = {
 						has_dlc = "No Step Back"
+						is_ai = no#CA
 					}
 					create_equipment_variant = {
 						name = "A-20"
@@ -13320,7 +13415,7 @@ focus_tree = {
 		x = 0
 		y = 2
 		relative_position_id = SOV_approach_germany
-		cost = 10
+		cost = 5#CA_SOV
 
 		ai_will_do = {
 			factor = 1
@@ -13881,6 +13976,9 @@ focus_tree = {
 					}
 				}
 			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_decision_tooltip = SOV_baltic_security_decision
+			custom_effect_tooltip = SOV_baltic_security_decision_tt
 		}
 	}
 
@@ -15059,7 +15157,7 @@ ai_will_do = {
 			modifier = {
 				factor = 0
 				has_civil_war = yes
-			}
+			}	
 			modifier = {
 				factor = 0
 				PER = {
@@ -15114,6 +15212,18 @@ ai_will_do = {
 			modifier = {
 				factor = 0
 				has_civil_war = yes
+			}	
+			modifier = {
+				add = 999
+				is_historical_focus_on = yes
+				NOT = {
+					any_country = {
+						is_major = yes
+						is_government_in_exile = no
+						has_war_with = SOV
+						capital_scope = { is_on_continent = europe }
+					}
+				}
 			}	
 		}
 		
@@ -15331,7 +15441,7 @@ ai_will_do = {
 				NOT = {
 					is_ally_with = PRC
 				}
-			}
+			}	
 		}
 		
 		mutually_exclusive = { focus = SOV_the_gobi_gambit focus = SOV_support_the_kuomintang }
@@ -15397,7 +15507,13 @@ ai_will_do = {
 				NOT = {
 					is_ally_with = CHI
 				}
-			}
+			}	
+			modifier = {#CA
+				factor = 999
+				date > 1945.1.1
+				has_war = no
+				is_historical_focus_on = yes
+			}	
 		}
 		historical_ai = { # Setting this so that they can actually go down the Gobi gambit if CHI doesn't exist.
 			OR = {
@@ -15459,7 +15575,7 @@ ai_will_do = {
 			modifier = {
 				factor = 0
 				has_civil_war = yes
-			}
+			}	
 			modifier = {
 				factor = 0
 				any_enemy_country = {
@@ -16623,6 +16739,12 @@ ai_will_do = {
 					}
 				}
 				mark_focus_tree_layout_dirty = yes
+			}
+			hidden_effect = { #CA_SOV
+				if = {
+					limit = { is_ai = yes }
+					add_dynamic_modifier = { modifier = SOV_the_hands_do_modifier days = 365 }
+				}
 			}
 		}
 	}

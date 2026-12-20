@@ -1,0 +1,469 @@
+#核心圈名字
+defined_text = {
+	name = getsovgko
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = SOV_second_title_s_text
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = SOV_second_title_t_text
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = SOV_second_title_b_text
+	}
+}
+
+# ===== 领袖称谓 =====
+defined_text = {
+	name = GetSOVSecondFuhrerTitleName	#领袖称号，原版是最高领袖。直接显示、固定显示，如果想进行判定，需要trigger判定变量
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = SOV_second_fuhrer_title_text	#本地化键，需要自己写本地化名字，本地化id必须一样。
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = SOV_second_fuhrer_title_2_text	#本地化键，需要自己写本地化名字，本地化id必须一样。
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = SOV_second_fuhrer_title_3_text	#本地化键，需要自己写本地化名字，本地化id必须一样。
+	}
+}
+
+# ===== 领袖姓名 =====
+defined_text = {
+	name = GetSOVSecondFuhrerName	#变量也可ROOT.GetLeader，意思是本国领导人名字。本地化键必须是[ROOT.GetLeader]。
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = SOV_second_fuhrer_name_text
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = SOV_second_fuhrer_name_2_text
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = SOV_second_fuhrer_name_3_text
+	}
+}
+# ===== 领袖人物描述 =====
+defined_text = {
+	name = GetSOVSecondFuhrerDesc	#个人新加的，想鼠标移动到领袖那里有什么描述可以用。
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = SOV_second_fuhrer_desc_text
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = SOV_second_fuhrer_desc_2_text
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = SOV_second_fuhrer_desc_3_text
+	}
+}
+
+# ===== 领袖特质描述 =====
+defined_text = {
+	name = GetSOVSecondFuhrerTrait	#个人新加的，领袖特质效果描述，原版领袖无特质也就是没有任何效果，看个人想不想用。
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			has_idea = SOV_second_fuhrer_trait	#判定有没有这个民族精神
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = idea_desc|SOV_second_fuhrer_trait	#本质上是隐藏的民族精神，idea_desc|精神引用|后面的民族精神，id必须是已有的民族精神，有没有这个民族精神都会显示其效果。
+	}
+	text = {
+		trigger = {
+			has_idea = SOV_second_fuhrer_trait_t
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = idea_desc|SOV_second_fuhrer_trait_t
+	}
+	text = {
+		trigger = {
+			has_idea = SOV_second_fuhrer_trait_b
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = idea_desc|SOV_second_fuhrer_trait_b
+	}
+}
+
+# ===== 领袖特质名（精神名） =====
+defined_text = {
+	name = GetSOVSecondFuhrerTraitName	#个人新加的，领袖特质名
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			has_idea = SOV_second_fuhrer_trait	#判定有没有这个民族精神
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = SOV_second_fuhrer_trait	#本质上是隐藏的民族精神，idea_desc|精神引用|后面的民族精神，id必须是已有的民族精神，有没有这个民族精神都会显示其效果。
+	}
+	text = {
+		trigger = {
+			has_idea = SOV_second_fuhrer_trait_t
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = SOV_second_fuhrer_trait_t
+	}
+	text = {
+		trigger = {
+			has_idea = SOV_second_fuhrer_trait_b
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = SOV_second_fuhrer_trait_b
+	}
+}
+
+# ===== 顾问槽1姓名 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorName1
+	#下面覆盖上面，人话就是越往下的text优先级越高。
+	#此变量判定和核心圈人物立绘定义里的是一样
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }	#如果顾问槽当前顾问是无
+		}
+		localization_key = empty_keyy #那么顾问名字是无	  原版可能有empty_key这个空本地化，为了兼容性可以新建个空本地化。
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 1 }	#如果顾问槽当前顾问是顾问1
+		}
+		localization_key = SOV_second_advisor_1_name #那么顾问名字是顾问1，此本地化键用了$SOV_second_advisor_1_name$，所以会自动显示SOV_second_advisor_1_name的本地化内容，也就是神1
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 2 }	#如果顾问槽当前顾问是顾问2
+		}
+		localization_key = SOV_second_advisor_2_name #那么顾问名字是顾问2，此本地化键用了$SOV_second_advisor_2_name$，所以会自动显示SOV_second_advisor_2_name的本地化内容，也就是神2
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 3 }	#如果顾问槽当前顾问是顾问3
+		}
+		localization_key = SOV_second_advisor_3_name #那么顾问名字是顾问3，此本地化键用了$SOV_second_advisor_3_name$，所以会自动显示SOV_second_advisor_3_name的本地化内容，也就是神3
+	}
+	#想要多少人就写多少人，复制粘贴改一下数字就行
+}
+
+# ===== 顾问2名 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorName2
+	#同样的逻辑，只是顾问框从1变顾问2
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 1 }
+		}
+		localization_key = SOV_second_advisor_1_name
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 2 }
+		}
+		localization_key = SOV_second_advisor_2_name
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 3 }
+		}
+		localization_key = SOV_second_advisor_3_name
+	}
+}
+
+# ===== 顾问3名） =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorName3
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 1 }
+		}
+		localization_key = SOV_second_advisor_1_name
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 2 }
+		}
+		localization_key = SOV_second_advisor_2_name
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 3 }
+		}
+		localization_key = SOV_second_advisor_3_name
+	}
+}
+
+# ===== 顾问1 特质效果描述 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorTrait1
+	#对应的顾问特质描述，本质是隐藏民族精神，如果想和原版德国一样升级特质，那么需要将民族精神id写上。
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 1 }
+			has_idea = SOV_second_advisor_1_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_1_trait	#顾问1，并且是有顾问1这个隐藏的民族精神，那么读取此民族精神效果
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 2 }
+			has_idea = SOV_second_advisor_2_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 3 }
+			has_idea = SOV_second_advisor_3_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问2 特质描述 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorTrait2
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 1 }
+			has_idea = SOV_second_advisor_1_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_1_trait	#顾问2，并且是有顾问3这个隐藏的民族精神，那么读取此民族精神效果
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 2 }
+			has_idea = SOV_second_advisor_2_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 3 }
+			has_idea = SOV_second_advisor_3_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 3 · 特质描述 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorTrait3
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 1 }
+			has_idea = SOV_second_advisor_1_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_1_trait	#顾问3，并且是有顾问3这个隐藏的民族精神，那么读取此民族精神效果
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 2 }
+			has_idea = SOV_second_advisor_2_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 3 }
+			has_idea = SOV_second_advisor_3_trait
+		}
+		localization_key = idea_desc|SOV_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 1 特质名 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorTraitName1
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 1 }
+			has_idea = SOV_second_advisor_1_trait
+		}
+		localization_key = SOV_second_advisor_1_trait	#顾问1，并且是有顾问1这个隐藏的民族精神，那么本地化键是这个民族精神名字
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 2 }
+			has_idea = SOV_second_advisor_2_trait
+		}
+		localization_key = SOV_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_1_portrait = 3 }
+			has_idea = SOV_second_advisor_3_trait
+		}
+		localization_key = SOV_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 2 · 特质名 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorTraitName2
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 1 }
+			has_idea = SOV_second_advisor_1_trait
+		}
+		localization_key = SOV_second_advisor_1_trait	#顾问2，并且是有顾问2这个隐藏的民族精神，那么本地化键是这个民族精神名字
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 2 }
+			has_idea = SOV_second_advisor_2_trait
+		}
+		localization_key = SOV_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_2_portrait = 3 }
+			has_idea = SOV_second_advisor_3_trait
+		}
+		localization_key = SOV_second_advisor_3_trait
+	}
+}
+
+# ===== 顾问 3 · 特质名 =====
+defined_text = {
+	name = GetSOVSecondAscendedAdvisorTraitName3
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 1 }
+			has_idea = SOV_second_advisor_1_trait
+		}
+		localization_key = SOV_second_advisor_1_trait	#顾问2，并且是有顾问2这个隐藏的民族精神，那么本地化键是这个民族精神名字
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 2 }
+			has_idea = SOV_second_advisor_2_trait
+		}
+		localization_key = SOV_second_advisor_2_trait
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_ascended_advisor_3_portrait = 3 }
+			has_idea = SOV_second_advisor_3_trait
+		}
+		localization_key = SOV_second_advisor_3_trait
+	}
+}

@@ -1,0 +1,135 @@
+﻿l_simp_chinese:
+	empty_keyy: "" #空本地化，用于顾问槽无人物
+	SOV_second_inner_circle_title_text: "[getsovgko]"	#核心圈是什么名，如原版是核心集团。
+	SOV_second_title_s_text: "国防委员会"
+	SOV_second_fuhrer_name_text: "约瑟夫·斯大林"	#领袖是什么名，此本地化键可用[ROOT.GetLeader]去直接显示本国当前领导人名字。
+	SOV_second_fuhrer_title_text: "大元帅"	#领袖称号是什么名，原版是最高领袖
+	SOV_second_fuhrer_trait: "钢铁统帅"	#领袖什么特质名
+
+	SOV_second_fuhrer_name_2_text: "列夫·托洛茨基"
+	SOV_second_fuhrer_name_3_text: "尼古拉·布哈林"
+
+	SOV_second_title_t_text: "革命军事委员会"
+	SOV_second_title_b_text: "劳动与国防委员会"
+	SOV_second_fuhrer_trait_t: "永久革命" #托洛茨基
+	SOV_second_fuhrer_trait_b: "农民的保护者" #布哈林
+
+	SOV_second_fuhrer_title_2_text: "革命军事委员会主席"
+	SOV_second_fuhrer_title_3_text: "人民委员会主席"
+
+	SOV_second_fuhrer_tooltip: "[GetSOVSecondFuhrerTitleName]§Y[GetSOVSecondFuhrerName]§!"	#提示工具，可用于各种判定、执行效果提示当前领导人是谁。目前的意思是，当前领导人是：庇护者 黄 太初·赛丽亚 字。
+	SOV_second_fuhrer_desc_text: "§Y[GetSOVSecondFuhrerName]§!·§Y[GetSOVSecondFuhrerTitleName]§!\n1941年6月苏德战争爆发后出任国防委员会主席兼最高统帅，将党、政、军大权集于一身。他以钢铁意志统筹全国战时动员，坐镇克里姆林宫指挥红军自莫斯科、斯大林格勒一路反攻至柏林，是苏联卫国战争的最高决策者。\n在§Y[getsovgko]§!中，他以主席之尊统御三名核心顾问，其意志即为国家律令，将为我们提供国家修正。"
+
+	SOV_second_fuhrer_desc_2_text: "§Y[GetSOVSecondFuhrerName]§!·§Y[GetSOVSecondFuhrerTitleName]§!\n十月革命的主要领导者、红军的缔造者。他以“不断革命”为信条，主张将革命火焰燃遍世界，在§Y[getsovgko]§!中以革命军事委员会主席之尊统御全军。他的雄辩与铁腕将为我们提供国家修正。"
+	SOV_second_fuhrer_desc_3_text: "§Y[GetSOVSecondFuhrerName]§!·§Y[GetSOVSecondFuhrerTitleName]§!\n布尔什维克的理论巨匠、新经济政策的主要设计师，被誉为“党的宠儿”。他主张以温和的经济改革与工农联盟巩固政权，在§Y[getsovgko]§!中主持劳动与国防委员会，将为我们提供国家修正。"
+
+	SOV_second_ascended_advisor_1_name_text: "§Y[GetSOVSecondAscendedAdvisorName1]§!"
+	SOV_second_ascended_advisor_2_name_text: "§Y[GetSOVSecondAscendedAdvisorName2]§!"
+	SOV_second_ascended_advisor_3_name_text: "§Y[GetSOVSecondAscendedAdvisorName3]§!"
+
+	# 顾问姓名本地化键，有几个人就写几个名字，本地化键id看你动态本地化键指定的是哪个。
+	SOV_second_advisor_1_name: "朱可夫"
+	SOV_second_advisor_2_name: "伏罗希洛夫"
+	SOV_second_advisor_3_name: "贝利亚"
+
+	# 隐藏民族精神
+	SOV_second_advisor_1_trait: "胜利元帅"
+	SOV_second_advisor_2_trait: "骑兵元帅"
+	SOV_second_advisor_3_trait: "内务人民委员"
+
+	# 隐藏民族精神 · 效果说明（供 idea_desc| 与特质框 tooltip 读取；数值与 SOV_gko_idea.txt 一一对应）
+	SOV_second_fuhrer_trait_desc: "§Y钢铁统帅§!\n战时最高统帅，统筹全国动员与前线指挥。\n§G战争支持度 +10%§!\n§G陆军攻击 +5%§!\n§G陆军防御 +5%§!\n§G最大指挥点 +20§!"
+	SOV_second_fuhrer_trait_t_desc: "§Y永久革命§!\n红军缔造者以不断革命为信条，将革命火焰燃遍世界。\n§G战争支持度 +10%§!\n§G最大指挥点 +30§!\n§G陆军组织度 +5%§!\n§G颠覆活动维护费用 -25%§!\n§G制造战争目标时间 -10%§!\n§R政治点数获取 -5%§!\n§R政党支持度对稳定的影响 -5%§!"
+	SOV_second_fuhrer_trait_b_desc: "§Y农民的保护者§!\n新经济政策的设计师，以民生与工农联盟巩固政权。\n§G稳定度 +10%§!\n§G政治点数获取 +10%§!\n§G消费品需求 -10%§!\n§G建筑建造速度 +10%§!\n§G科研速度 +5%§!\n§R军工厂产能 -5%§!\n§R战争支持度 -5%§!"
+	SOV_second_advisor_1_trait_desc: "§Y胜利元帅§!\n朱可夫擅长大规模突击与作战计划，是红军进攻的尖刀。\n§G陆军攻击 +10%§!\n§G陆军组织度 +10%§!\n§G作战计划速度 +10%§!\n§G最大计划加成 +10%§!\n§G大规模突击精通获取 +10%§!"
+	SOV_second_advisor_2_trait_desc: "§Y骑兵元帅§!\n伏罗希洛夫代表老近卫军的守势传统，擅长防御、堑壕与动员。\n§G陆军防御 +10%§!\n§G最大堑壕等级 +1§!\n§G步兵增援速度 +10%§!\n§G陆军经验获取 +10%§!\n§G可征召人口 +5%§!"
+	SOV_second_advisor_3_trait_desc: "§Y内务人民委员§!\n贝利亚执掌内务与情报系统，以铁腕肃清敌特、巩固后方。\n§G敌方特工侦测概率 +10%§!\n§G捕获敌方特工概率 +15%§!\n§G情报网建立速度 +10%§!\n§G稳定度 +5%§!\n§G占领区抵抗增长 -10%§!\n§G政治点数获取 +5%§!"
+
+	#执行内容提示工具
+	SOV_inner_circle_advisor_will_work_tt: "会按照顺序安排顾问\n§Y$SOV_second_advisor_1_name$§!，§Y$SOV_second_advisor_2_name$§!，§Y$SOV_second_advisor_3_name$§!"
+	SOV_second_advisor_1_name_tt: "\n如果$SOV_second_advisor_1_name$成为顾问，我们将获得以下效果\n"
+	SOV_second_advisor_2_name_tt: "\n如果$SOV_second_advisor_2_name$成为顾问，我们将获得以下效果\n"
+	SOV_second_advisor_3_name_tt: "\n如果$SOV_second_advisor_3_name$成为顾问，我们将获得以下效果\n"
+
+	SOV_gko_category: "[getsovgko]"
+	SOV_gko_category_desc: "国防委员会(осударственный комитет обороны，ГКО/GKO)也译国家国防委员，是苏联在卫国战争（1941–1945）期间设立的战时最高非常权力机关，掌握全国军事、政治、经济的全部权力，其决议具有法律效力，任何机关和公民都必须无条件执行。它是一个非常时期的超级内阁，凌驾于人民委员会（政府）、党中央和最高苏维埃主席团之上。"
+	SOV_kkke_decision: "启用[getsovgko]"
+
+	# ===== 三顾问任命·自动 mission 任务（核心圈解锁即同时激活，三任务并行、互不互斥；均为不可手动取消的任务）=====
+	SOV_gko_appoint_zhukov_decision: "任命§Y$SOV_second_advisor_1_name$§!为[getsovgko]顾问"
+	SOV_gko_appoint_zhukov_decision_desc: "§Y$SOV_second_advisor_1_name$§!（§Y$SOV_second_advisor_1_trait$§!）是红军进攻作战的尖刀。\n§G核心圈成立后，本任务将自动下达并开始 §Y120 天§! 倒计时；这是一项无法手动取消、也无法提前完成的任务，只能等待期限到来。§!\n§Y120 天§! 到期时统一考核：若届时政治点数 §Y超过 100（至少 101）§!，他将正式进入国防委员会，为我们带来陆军进攻、组织度、作战计划与突击精通方面的加成；随后在任命事件中确认，将§Y消耗 100 政治点§!。若到期政治点不足，任命将§R失败并永久锁定§!，$SOV_second_advisor_1_name$§!无法再通过本任务就任。\n§R失败惩罚：§!若当前为§Y斯大林线§!且原版政治偏执度机制仍在，将额外增加 §R15 点偏执度§!；托洛茨基、布哈林等其他路线则无额外惩罚。\n§G三位顾问的任务在核心圈解锁后同时进行、互不冲突，可分别完成。§!"
+
+	# ===== 朱可夫任命·到期考核事件（成功/失败/失败+偏执度）=====
+	SOV_gko_zhukov.1.t: "朱可夫就任国防委员会顾问"
+	SOV_gko_zhukov.1.desc: "经过一百二十天的筹备与政治博弈，我们终于凑齐了任命所需的政治资本。格奥尔基·朱可夫正式进入国防委员会，成为我们的军事顾问。他的能力将为红军的进攻作战、组织度与作战计划带来显著提升。\n§Y确认任命后将消耗 100 政治点。§!"
+	SOV_gko_zhukov.1.a: "任命生效"
+	SOV_gko_zhukov.2.t: "朱可夫任命失败"
+	SOV_gko_zhukov.2.desc: "一百二十天期限已到，然而我们的政治点数未能超过 100（至少需要 101），无法完成对朱可夫的任命。这位名将未能进入国防委员会，本次任命就此失败，且无法再次通过该任务任命他。"
+	SOV_gko_zhukov.2.a: "接受结果"
+	SOV_gko_zhukov.3.t: "朱可夫任命失败·偏执加深"
+	SOV_gko_zhukov.3.desc: "政治点数不足，无法完成朱可夫的任命。在斯大林看来，这背后必有人动手脚，他的猜忌进一步加深，§R政治偏执度增加 15 点§!。这位名将未能进入国防委员会，本次任命就此失败，且无法再次通过该任务任命他。"
+	SOV_gko_zhukov.3.a: "承受猜忌"
+
+	# ===== 伏罗希洛夫任命·自动 mission 任务（100天内陆军经验≥10提前完成）=====
+	SOV_gko_appoint_voroshilov_decision: "任命§Y$SOV_second_advisor_2_name$§!为[getsovgko]顾问"
+	SOV_gko_appoint_voroshilov_decision_desc: "§Y$SOV_second_advisor_2_name$§!（§Y$SOV_second_advisor_2_trait$§!）代表老近卫军的守势传统。\n§G核心圈成立后，本任务将与其他顾问任务同时自动下达，进入 §Y100 天§! 倒计时；任务无法手动取消。§!\n在 §Y100 天§! 内，若我国§Y陆军经验达到 10 点以上§!（判定为陆军经验大于 9），任务将提前完成，伏罗希洛夫正式进入国防委员会，为我们带来陆军防御、堑壕等级、步兵增援与陆军经验方面的加成；随后在任命事件中确认，将§Y消耗 10 点陆军经验§!。\n若 §Y100 天§! 到期仍未达到要求，任命将§R失败并永久锁定§!，$SOV_second_advisor_2_name$§!无法再通过本任务就任。\n§G三位顾问的任务并行进行、互不冲突。§!"
+
+	# ===== 贝利亚任命·自动 mission 任务（130天内偏执度/政治点达标提前完成）=====
+	SOV_gko_appoint_beriya_decision: "任命§Y$SOV_second_advisor_3_name$§!为[getsovgko]顾问"
+	SOV_gko_appoint_beriya_decision_desc: "§Y$SOV_second_advisor_3_name$§!（§Y$SOV_second_advisor_3_trait$§!）执掌内务与情报系统。\n§G核心圈成立后，本任务将与其他顾问任务同时自动下达，进入 §Y130 天§! 倒计时；任务无法手动取消。§!\n在 §Y130 天§! 内满足以下任一条件，任务将提前完成，贝利亚正式进入国防委员会，为我们带来反间谍、情报网、稳定度、占领区控制与政治点数方面的加成：\n§Y· 斯大林线且政治偏执度系统已启用：政治偏执度超过 50§!（确认任命后将§Y降低 30 点偏执度§!）；\n§Y· 托洛茨基/布哈林线，或斯大林线但偏执度系统未启用：政治点数达到 110 以上§!（确认任命后将§Y消耗 110 政治点§!）。\n若 §Y130 天§! 到期仍未满足条件，任命将§R失败并永久锁定§!，$SOV_second_advisor_3_name$§!无法再通过本任务就任。\n§G三位顾问的任务并行进行、互不冲突。§!"
+
+	# ===== 伏罗希洛夫任命·完成/失败事件 =====
+	SOV_gko_voroshilov.1.t: "伏罗希洛夫就任国防委员会顾问"
+	SOV_gko_voroshilov.1.desc: "在一百天的整军备战中，我们积累了足够的陆军经验，克利缅特·伏罗希洛夫正式进入国防委员会，成为我们的军事顾问。他将以老近卫军的守势传统，为红军的防御、堑壕与动员提供助力。\n§Y确认任命后将消耗 10 点陆军经验。§!"
+	SOV_gko_voroshilov.1.a: "任命生效"
+	SOV_gko_voroshilov.2.t: "伏罗希洛夫任命失败"
+	SOV_gko_voroshilov.2.desc: "一百天期限已到，我们的陆军经验仍未达到 10 点，伏罗希洛夫未能进入国防委员会。本次任命就此失败，且无法再次通过该任务任命他。"
+	SOV_gko_voroshilov.2.a: "接受结果"
+
+	# ===== 贝利亚任命·完成/失败事件 =====
+	SOV_gko_beriya.1.t: "贝利亚就任国防委员会顾问"
+	SOV_gko_beriya.1.desc: "经过一百三十天的暗中运作，我们终于达成了任命贝利亚所需的条件。拉夫连季·贝利亚正式进入国防委员会，执掌内务与情报系统，为我们肃清敌特、巩固后方。\n§Y确认任命后，将根据当前路线扣除相应代价：斯大林线降低 30 点政治偏执度，其他路线消耗 110 政治点。§!"
+	SOV_gko_beriya.1.a: "任命生效"
+	SOV_gko_beriya.2.t: "贝利亚任命失败"
+	SOV_gko_beriya.2.desc: "一百三十天期限已到，我们仍未达成任命贝利亚所需的条件，他未能进入国防委员会。本次任命就此失败，且无法再次通过该任务任命他。"
+	SOV_gko_beriya.2.a: "接受结果"
+
+
+	SOV_the_centre_path_shortcut: "史实·斯大林线"
+	SOV_left_opposition_name_path_shortcut: "夺权·托洛茨基线"
+	SOV_right_opposition_name_path_shortcut: "夺权·布哈林线"
+	SOV_the_path_of_marxism_leninism_path_shortcut: "共产主义"
+	SOV_beaten_but_not_defeated_path_shortcut: "内战·白俄线"
+	SOV_nkvd_primacy_path_shortcut: "内务部"
+	SOV_the_comintern_path_shortcut: "外交"
+	SOV_desperate_measures_path_shortcut: "军事"
+	SOV_finish_the_five_year_plan_default_path_shortcut: "工业"
+
+
+	SOV_gko_starlin: "已经成立国防委员会"
+	SOV_gko_advisor_over: "国防委员会人数已满"
+	SOV_skogui_on: "成立苏联核心圈"
+	SOV_nzhanshibai_hexinguanxiuzheng: "内战失败，斯大林重新成立国防委员会"
+	# 三顾问任命 mission 失败时设置的永久锁定标记（裸 set_country_flag，会显示在任务到期效果提示中，故需同名本地化）
+	SOV_gko_zhukov_failed: "朱可夫任命失败"
+	SOV_gko_voroshilov_failed: "伏罗希洛夫任命失败"
+	SOV_gko_beriya_failed: "贝利亚任命失败"
+
+	# ===== GKO 核心圈 · 领袖就任事件（SOV_gkogui_s/t/b.1 的标题/描述/选项）=====
+	# 斯大林线
+	SOV_gkogui_s.1.t: "斯大林成立国防委员会"
+	SOV_gkogui_s.1.desc: "斯大林已下令成立国防委员会，并担任主席，国内各方势力猜测这是他集权拉拢亲信的主要手段之一。"
+	SOV_gkogui_s.1.a: "有趣"
+	# 托洛茨基线
+	SOV_gkogui_t.1.t: "托洛茨基成立革命军事委员会"
+	SOV_gkogui_t.1.desc: "内战结束之后，托洛茨基已下令成立革命军事委员会，并担任主席，他声称本组织是为了对外革命而成立。"
+	SOV_gkogui_t.1.a: "有趣"
+	# 布哈林线
+	SOV_gkogui_b.1.t: "布哈林成立劳动与国防委员会"
+	SOV_gkogui_b.1.desc: "内战结束之后，尼古拉·布哈林为了推行他的新经济政策，成立劳动与国防委员会，并担任主席，他称本组织是为了经济与国内发展。"
+	SOV_gkogui_b.1.a: "有趣"
+
+	# ===== 贝利亚就任后 · 自动推进国策任务（SOV_gko_auto_focus_1_mission）=====
+	# 注意：下面两处 $SOV_GKO_AUTO_FOCUS_1$ 是“国策名引用”，填真实国策 ID 时要把占位 ID 一并替换（与事件/决议里的 ID 相同）。
+	SOV_gko_auto_focus_1_mission: "§Y正在自动推进国策：$SOV_GKO_AUTO_FOCUS_1$§!"
+	SOV_gko_auto_focus_1_mission_desc: "贝利亚就任后，国防委员会将自动推进国策 §Y$SOV_GKO_AUTO_FOCUS_1$§!。\n本任务由推进事件自动下达，§R无法手动取消§!；§Y倒计时结束后将自动完成该国策§!并结算其效果，随后自动开始下一个国策。\n可在任务列表查看当前正在推进的国策与剩余时间，国策树中对应国策会高亮显示。"

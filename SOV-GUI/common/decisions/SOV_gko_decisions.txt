@@ -250,8 +250,10 @@ SOV_gko_category = {
 	# ============================================================
 	# 【任务型决议 · 顾问三】贝利亚「内务人民委员」→ 不可取消 mission，核心圈解锁即与朱可夫/伏罗希洛夫同时激活
 	# 完成方式（130 天内满足即提前完成，available 满足→complete_effect）：
-	#   · 斯大林线（SOV_second_fuhrer_portrait=1）：政治偏执度 > 50；完成选项扣 30 点偏执度（钳制0~100）；
-	#   · 托洛茨基/布哈林线（非斯大林）：政治点 ≥ 110（has_political_power > 109）；完成选项扣 110 政治点。
+	#   · 斯大林线且偏执度系统活跃（portrait=1 + SOV_paranoia_system_active_flag）：政治偏执度 > 50；完成选项扣 30 点偏执度（钳制0~100）；
+	#   · 斯大林线但偏执度系统未启用（portrait=1 + 无 flag）：不另设门槛；完成选项扣 110 政治点；
+	#   · 托洛茨基线（portrait=2）：已完成“左翼反对派”国策 SOV_the_left_opposition；完成选项扣 110 政治点；
+	#   · 布哈林线（portrait=3）：已完成“右翼反对派”国策 SOV_the_right_opposition；完成选项扣 110 政治点。
 	# 若 130 天到期仍未达标 → timeout_effect 失败，置 SOV_gko_beriya_failed 永久锁定。
 	# 任命（动态找空槽写顾问ID=3 + 贝利亚精神 + 满员检查）在 complete_effect 立即执行；扣减放在完成事件 SOV_gko_beriya.1 选项里。
 	# 想改时长调 days_mission_timeout；想改门槛同步改 available、事件选项扣减与本地化。
@@ -264,25 +266,29 @@ SOV_gko_category = {
 
 		is_good = yes
 
-		# 提前完成条件（OR 内三个 AND 分组，按领袖路线 + 偏执度系统状态分流；想改门槛改对应数值并同步事件选项/本地化）：
+		# 提前完成条件（OR 内四个 AND 分组，按领袖路线 + 偏执度系统状态/站队国策分流；想改门槛改对应判定并同步事件选项/本地化）：
 		available = {
 			OR = {
 				# ① 斯大林线 且 原版偏执度系统活跃（有 SOV_paranoia_system_active_flag）：偏执度 > 50（即≥51）
 				AND = {
 					check_variable = { SOV_second_fuhrer_portrait = 1 }
 					has_country_flag = SOV_paranoia_system_active_flag
-					check_variable = { SOV_paranoia > 50 }
+					check_variable = { SOV_paranoia > 20 }
 				}
-				# ② 斯大林线，但偏执度系统未启动/已移除（无 flag，SOV_paranoia 恒为0）：回退用政治点 ≥ 110，避免任务永远无法达标而死局
+				# ② 斯大林线，但偏执度系统未启动/已移除（无 flag，SOV_paranoia 恒为0）：不另设门槛，领袖为斯大林即满足（不再用政治点兜底）
+				#AND = {
+				#	check_variable = { SOV_second_fuhrer_portrait = 1 }
+				#	NOT = { has_country_flag = SOV_paranoia_system_active_flag }
+				#}
+				# ③ 托洛茨基线（左翼）：必须已完成“左翼反对派”国策 SOV_the_left_opposition（站队托派），不再用政治点门槛
 				AND = {
-					check_variable = { SOV_second_fuhrer_portrait = 1 }
-					NOT = { has_country_flag = SOV_paranoia_system_active_flag }
-					has_political_power > 109
+					check_variable = { SOV_second_fuhrer_portrait = 2 }
+					has_completed_focus = SOV_the_left_opposition
 				}
-				# ③ 托洛茨基/布哈林线（非斯大林，portrait≠1）：政治点 ≥ 110
+				# ④ 布哈林线（右翼）：必须已完成“右翼反对派”国策 SOV_the_right_opposition（站队布派），不再用政治点门槛
 				AND = {
-					NOT = { check_variable = { SOV_second_fuhrer_portrait = 1 } }
-					has_political_power > 109
+					check_variable = { SOV_second_fuhrer_portrait = 3 }
+					has_completed_focus = SOV_the_right_opposition
 				}
 			}
 		}
@@ -377,23 +383,1345 @@ SOV_gko_category = {
 		}
 
 		fire_only_once = yes				#每个国策任务只结算一次，完成后自动从任务列表消失
-		days_mission_timeout = 70			#★倒计时天数（天）：纯等待时长，想让玩家等多久就填多少（与国策 cost 无关）
+		days_mission_timeout = 180			#★倒计时天数（天）：纯等待时长，想让玩家等多久就填多少（与国策 cost 无关）
 
 		# ===== 倒计时结束：自动完成目标国策 → 反触发推进事件（挑选并激活下一个国策任务）=====
 		timeout_effect = {
-			#③ 强制完成目标国策（正常结算该国策 completion_reward；若实测不结算，再用下方 hidden_effect 手动补）
-			complete_national_focus = {
-				focus = SOV_GKO_AUTO_FOCUS_1	#★替换成真实国策 ID（必须与事件 SOV_gko_auto_focus.01 里的三处一致）
+			add_political_power = 50
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
 			}
-			#兜底（默认注释）：仅当确认 complete_national_focus 没有结算该国策奖励时，才取消注释并把国策 completion_reward 效果抄进来
-			#hidden_effect = {
-			#	#在这里手动补该国策 completion_reward 里的效果（add_ideas / add_political_power / country_event 等）
-			#}
-			#④ 3~7 天后再次触发推进事件；全部国策完成后，推进事件 if 链不命中，循环自然停止
-			country_event = {
-				id = SOV_gko_auto_focus.01
-				days = 3
-				random_days = 4
+
+			IF = {
+				limit = { 
+					has_dlc = "No Compromise, No Surrender"
+					is_faction_leader = yes
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_faction_goal_slot = {
+					category  = medium_term # options: short_term, medium_term, long_term 
+					value = 1 
+				}
+			}
+			#③ 强制完成目标国策（正常结算该国策 completion_reward；若实测不结算，再用下方 hidden_effect 手动补）
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_the_comintern	#★替换成真实国策 ID（必须与事件 SOV_gko_auto_focus.01 里的三处一致）
+				}
+				country_event = {
+					id = SOV_gko_auto_focus.01
+					days = 3
+					random_days = 4
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_2_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成目标国策/朱可夫相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（自动推进国策）
+
+		#完成条件永远不满足：只能走倒计时 timeout_effect，不会提前 complete_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		#不自动出现：由 SOV_gko_auto_focus.01 推进事件用 activate_mission 激活（activate_mission 会绕过 allowed/activation）
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#每个国策任务只结算一次，完成后自动从任务列表消失
+		days_mission_timeout = 180			#★倒计时天数（天）：纯等待时长，想让玩家等多久就填多少（与国策 cost 无关）
+
+		# ===== 倒计时结束：自动完成目标国策 → 反触发推进事件（挑选并激活下一个国策任务）=====
+		timeout_effect = {
+			add_timed_idea = { idea = SOV_military_advisors_in_spain days = 1095 }
+
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+					has_completed_focus = SOV_covert_support_for_spanish_poum
+					has_completed_focus = SOV_coup_detat
+					has_global_flag = SPR_anarchist_uprising_flag
+					country_exists = SPC
+					SPC = { has_completed_focus = SPR_the_anti_fascist_workers_revolution }
+				}
+				SPC = {
+					hidden_effect = { country_event = { id = NSB_soviet_foreign_politics_events.20 hours = 2 random_hours = 1 } }
+					effect_tooltip = { add_timed_idea = {idea = SOV_soviet_advisors_spr days = 1095 } }
+				}
+			}
+			else_if = {
+				limit = {
+					has_dlc = "La Resistance"
+					country_exists = SPD
+				}
+				SPD = {
+					hidden_effect = { country_event = { id = NSB_soviet_foreign_politics_events.20 hours = 2 random_hours = 1 } }
+					effect_tooltip = { add_timed_idea = {idea = SOV_soviet_advisors_spr days = 1095 } }
+				}
+			}
+			else_if = {
+				limit = {
+					has_dlc = "La Resistance"
+					NOT = { country_exists = SPD }
+				}
+				custom_effect_tooltip = SOV_aid_republican_spain_tt
+				effect_tooltip = { add_timed_idea = {idea = SOV_soviet_advisors_spr days = 1095 } }
+			}
+			else = {
+				random_country = {
+					limit = {
+						original_tag = SPR
+						has_civil_war = yes
+						OR = {
+							has_government = communism
+							has_government = democratic
+						}
+					}
+					hidden_effect = { country_event = { id = NSB_soviet_foreign_politics_events.20 hours = 2 random_hours = 1 } }
+					effect_tooltip = { add_timed_idea = {idea = SOV_soviet_advisors_spr days = 1095 } }
+				}
+			}
+			# A Spanish General will join the USSR if his side loses the SCW
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				custom_effect_tooltip = SOV_send_military_advisors_to_spain_generals_tt
+				set_country_flag = SOV_spanish_refugee_generals_welcome_flag
+			}
+
+			#③ 强制完成目标国策（正常结算该国策 completion_reward；若实测不结算，再用下方 hidden_effect 手动补）
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_send_military_advisors_to_spain	#★替换成真实国策 ID（必须与事件 SOV_gko_auto_focus.01 里的三处一致）
+				}
+				country_event = {
+					id = SOV_gko_auto_focus.01
+					days = 3
+					random_days = 4
+				}
+			}
+		}
+	}
+
+	# ============================================================
+	# 【伏罗希洛夫考核任务 · _3】伏罗希洛夫上任后激活；无提前完成条件，纯 200 天倒计时。
+	# 到期判定：陆军经验 > 25 → 发放完成奖励（占位，自写）；否则不产生任何效果（无惩罚、不锁定、不弹失败事件）。
+	# 与 _1/_2 国策任务不同：本任务不推国策、不反触发推进事件，到期即结束。
+	# ============================================================
+	SOV_gko_auto_focus_voroshilov_1_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 200			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_found_the_pcdi
+				}
+			}
+			if = {
+				limit = {
+					army_experience > 25	#陆军经验严格大于 25；想改门槛改这里
+				}
+				add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = -0.05 }
+				custom_effect_tooltip = SOV_pc_of_mechanical_engineering_ns_tt
+
+				if = { #DEFAULT COMMIE
+					limit = {
+						has_government = communism
+					}
+					add_tech_bonus = {
+						name = SOV_pc_of_mechanical_engineering_name_default
+						bonus = 1
+						uses = 2
+						category = motorized_equipment
+						category = infantry_weapons
+					}
+				}
+				else = { #ALT IDEOLOGY
+					add_tech_bonus = {
+						name = SOV_pc_of_mechanical_engineering_name_alt
+						bonus = 1
+						uses = 2
+						category = motorized_equipment
+						category = infantry_weapons
+					}
+				}
+
+				219 = {
+					if = {
+						limit = {
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = yes
+							}
+						}
+						add_extra_state_shared_building_slots = 2
+						add_building_construction = {
+							type = arms_factory
+							level = 2
+							instant_build = yes
+						}
+					}
+				}
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.02
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_voroshilov_2_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 100			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_strengthen_the_mobilization_plan
+				}
+			}
+			if = {
+				limit = {
+					army_experience > 5	#陆军经验严格大于 5；想改门槛改这里
+				}
+				custom_effect_tooltip = modify_the_red_army_tt
+				add_to_variable = { SOV_the_red_army_mobilization_speed = 0.05 tooltip = mobilization_speed_tt}
+				add_to_variable = { SOV_the_red_army_conscription_factor = 0.03 tooltip = conscription_factor_tt }
+				add_to_variable = { SOV_the_red_army_mastery_loss_factor = 0.05 tooltip = land_mastery_gain_factor_tt }
+
+				#Need for tooltip
+				set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+				multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.02
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_voroshilov_3_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 100			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_military_engineering_university
+				}
+			}
+			if = {
+				limit = {
+					army_experience > 5	#陆军经验严格大于 5；想改门槛改这里
+				}
+				add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.05 }
+				add_to_variable = { SOV_defense_industry_max_dig_in = 2 }
+				custom_effect_tooltip = SOV_military_engineering_university_ns_tt
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.03
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_voroshilov_4_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 100			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_the_molotov_line
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_full_control_of_state = 188
+						has_full_control_of_state = 189
+						has_full_control_of_state = 814
+						has_full_control_of_state = 97
+						has_full_control_of_state = 94
+						has_full_control_of_state = 93
+						has_full_control_of_state = 91
+						has_full_control_of_state = 89
+						has_full_control_of_state = 80
+						has_full_control_of_state = 78
+						has_full_control_of_state = 766
+					}
+				}
+				custom_effect_tooltip = SOV_the_molotov_line_tt
+
+				### LITHUANIA ###
+				if = { #If Memel is controlled, then add forts in Memel, if not, then go to Zemaitija
+					limit = {
+						188 = { is_fully_controlled_by = ROOT }
+					}
+					custom_effect_tooltip = SOV_molotov_line_forts_3
+					hidden_effect = {
+						188 = {
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = {
+									id = 3288
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				else = {
+					189 = { #ZEMAITIJA
+						if = {
+							limit = { is_fully_controlled_by = ROOT }
+							custom_effect_tooltip = SOV_molotov_line_forts_3
+							hidden_effect = {
+								add_building_construction = {
+									type = bunker
+									level = 1
+									province = {
+										id = 6314
+										id = 9499
+										id = 3337
+									}
+									instant_build = yes
+								}
+							}
+						}
+					}
+				}
+				814 = { #Suduva
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_2
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 6407
+									id = 11312
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+
+				### POLAND ###
+				97 = { #Bialystok
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_6
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 3254
+									id = 400
+									id = 11357
+									id = 11329
+									id = 11274
+									id = 290
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				94 = { #Polesie
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_2
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 3392
+									id = 6546
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				93 = { #Wolyn
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_2
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 11441
+									id = 422
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				91 = { #Lwow
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_2
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 536
+									id = 9468
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				89 = { #Stanislawow
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_4
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 6431
+									id = 6460
+									id = 9425
+									id = 3743
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+
+				### ROMANIA ###
+				80 = { #Bucovina
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_2
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 9548
+									id = 577
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				### ROMANIA ###
+				78 = { #Bessarabia
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_5
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 3407
+									id = 3577
+									id = 565
+									id = 3707
+									id = 3724
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				766 = { #Southern Bessarabia
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_molotov_line_forts_2
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 3704
+									id = 3701
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.03
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_voroshilov_5_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 100			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_protect_the_white_sea_baltic_canal
+				}
+			}
+			if = {
+				limit = {
+					has_full_control_of_state = 215 #ONEGA
+					has_full_control_of_state = 216 #OLONETS
+					has_full_control_of_state = 264 #TIKHVIN
+					has_full_control_of_state = 195 #LENINGRAD
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 215 #ONEGA
+					}
+					215 = { #ONEGA
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 1
+							province = {
+								id = 9045
+								id = 3078
+								id = 11212
+							}
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = coastal_bunker
+							level = 1
+							province = 9045
+							instant_build = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 216 #OLONETS
+					}
+					216 = { #OLONETS
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 1
+							province = {
+								id = 92
+								id = 11092
+							}
+							instant_build = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 264 #TIKHVIN
+					}
+					264 = { #TIKHVIN
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 1
+							province = {
+								id = 9082
+								id = 9190
+								id = 11059
+							}
+							instant_build = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 195 #LENINGRAD
+					}
+					195 = { #LENINGRAD
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 1
+							province = {
+								id = 149
+								id = 11068
+								id = 79
+							}
+							instant_build = yes
+						}
+					}
+				}
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.03
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_voroshilov_6_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 100			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_impregnable_forts
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_full_control_of_state = 195 #LENINGRAD
+						has_full_control_of_state = 208 #LUGA
+						has_full_control_of_state = 137 #CRIMEA
+					}
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 195 #LENINGRAD
+					}
+					195 = { #LENINGRAD
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 3
+							province = {
+								id = 3151
+								id = 6174
+							}
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = coastal_bunker
+							level = 3
+							province = {
+								id = 3151
+								id = 6174
+							}
+							instant_build = yes
+						}
+						add_dynamic_modifier = { modifier = SOV_krasnaya_gorka_battery scope = SOV }
+					}
+				}
+				if = {
+					limit = {
+						has_full_control_of_state = 208 #LUGA
+					}
+					208 = { #LUGA
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 3
+							province = 9097
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = coastal_bunker
+							level = 3
+							province = 9097
+							instant_build = yes
+						}
+						add_dynamic_modifier = { modifier = SOV_seraya_loshad_battery scope = SOV }
+					}
+				}
+
+				if = {
+					limit = {
+						has_full_control_of_state = 137 #CRIMEA
+					}
+					137 = { #CRIMEA
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 3
+							province = 3686
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = coastal_bunker
+							level = 3
+							province = 3686
+							instant_build = yes
+						}
+						add_dynamic_modifier = { modifier = SOV_armored_battery_35 scope = SOV }
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_zhukov_1_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 150			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_improve_the_stalin_line
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_full_control_of_state = 209
+						has_full_control_of_state = 210
+						has_full_control_of_state = 207
+						has_full_control_of_state = 206
+						has_full_control_of_state = 202
+						has_full_control_of_state = 203
+						has_full_control_of_state = 834
+						has_full_control_of_state = 192
+					}
+				}
+				209 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 6
+							province = 415
+							instant_build = yes
+						}
+					}
+				}
+				210 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 3333
+							instant_build = yes
+						}
+					}
+				}
+				207 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 3219
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 6371
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 6220
+							instant_build = yes
+						}
+					}
+				}
+				206 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 4
+							province = 11370
+							instant_build = yes
+						}
+					}
+				}
+				202 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 7
+							province = 525
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 7
+							province = 3494
+							instant_build = yes
+						}
+					}
+
+				}
+				203 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 7
+							province = 11409
+							instant_build = yes
+						}
+					}
+				}
+				834 ={
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 5
+							province = 754
+							instant_build = yes
+						}
+						add_building_construction = {
+							type = bunker
+							level = 5
+							province = 741
+							instant_build = yes
+						}
+					}
+				}
+				192 = {
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						add_building_construction = {
+							type = bunker
+							level = 5
+							province = 11670
+							instant_build = yes
+						}
+					}
+				}
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.03
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_zhukov_2_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 150			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_far_east_fortification
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_full_control_of_state = 563
+						has_full_control_of_state = 561
+						has_full_control_of_state = 657
+						has_full_control_of_state = 409
+						has_full_control_of_state = 408
+					}
+				}
+				563 = { #CHITA
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_far_east_fortification_forts_4
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 4719
+									id = 12622
+								}
+								instant_build = yes
+							}
+							add_building_construction = {
+								type = bunker
+								level = 2
+								province = {
+									id = 10559
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				561 = { #AMUR
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_far_east_fortification_forts_4
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 12543
+									id = 7851
+									id = 10678
+								}
+								instant_build = yes
+							}
+							add_building_construction = { #Set like this for stupid tooltip purposes
+								type = bunker
+								level = 1
+								province = {
+									id = 12657
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				657 = { #BIROBIDZHAN
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_far_east_fortification_forts_10
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 10655
+									id = 7801
+									id = 10722
+									id = 7672
+								}
+								instant_build = yes
+							}
+							add_building_construction = {
+								type = bunker
+								level = 2
+								province = {
+									id = 7763
+									id = 4725
+									id = 4805
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				409 = { #KHABAROVSK
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_far_east_fortification_forts_4
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 2
+								province = {
+									id = 12189
+								}
+								instant_build = yes
+							}
+							add_building_construction = {  #Set like this for stupid tooltip purposes
+								type = bunker
+								level = 2
+								province = {
+									id = 10466
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				408 = { #VLADIVOSTOK
+					if = {
+						limit = { is_fully_controlled_by = ROOT }
+						custom_effect_tooltip = SOV_far_east_fortification_forts_10
+						hidden_effect = {
+							add_building_construction = {
+								type = bunker
+								level = 1
+								province = {
+									id = 11643
+									id = 6686
+									id = 664
+									id = 6684
+									id = 3787
+									id = 6838
+								}
+								instant_build = yes
+							}
+							add_building_construction = {
+								type = bunker
+								level = 2
+								province = {
+									id = 3977
+									id = 957
+								}
+								instant_build = yes
+							}
+						}
+					}
+				}
+				hidden_effect = {
+					country_event = {
+						id = SOV_gko_auto_focus.03
+						days = 3
+						random_days = 4
+					}
+				}
+			}
+		}
+	}
+
+	SOV_gko_auto_focus_zhukov_3_mission = {
+		icon = GFX_decision_generic_army	#任务图标，可换成伏罗希洛夫/陆军相关 GFX
+		allowed = {
+			original_tag = SOV
+		}
+		is_good = yes						#绿色正面任务标记（考核达标给奖励）
+
+		# 无提前完成条件：available 恒否，只能走倒计时 timeout_effect
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+
+		# 不自动出现：由伏罗希洛夫就任事件 SOV_gko_voroshilov.1（主入口）/ 推进事件 _3 分支用 activate_mission 激活
+		activation = {
+			always = no
+		}
+
+		fire_only_once = yes				#只结算一次，到期后自动从任务列表消失
+		days_mission_timeout = 150			#★倒计时 200 天
+
+		# ===== 倒计时结束：判定陆军经验 > 25（≥26）；达标发奖励，不达标什么都不做 =====
+		timeout_effect = {
+			hidden_effect = {
+				complete_national_focus = {
+					focus = SOV_the_defense_of_moscow
+				}
+			}
+			if = {
+				limit = {
+					219 = {
+						is_controlled_by = ROOT
+					}
+				}
+				add_army_experience = 15
+				219 = {
+					custom_effect_tooltip = SOV_defense_of_moscow_forts
+					hidden_effect = {
+						if = {
+							limit = {
+								ROOT = { controls_province = 3391 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 3391
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 6414 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 6414
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 9348 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 9348
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 301 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 301
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 9378 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 9378
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 6283 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 6283
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 3259 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 3259
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 11282 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 3
+								province = 11282
+								instant_build = yes
+							}
+						}
+						if = {
+							limit = {
+								ROOT = { controls_province = 6380 }
+							}
+							add_building_construction = {
+								type = bunker
+								level = 4
+								province = 6380
+								instant_build = yes
+							}
+						}				
+					}
+				}
 			}
 		}
 	}

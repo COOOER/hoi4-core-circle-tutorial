@@ -1,3 +1,33 @@
+defined_text = {
+	name = getjueyidesc
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 0 }
+		}
+		localization_key = empty_keyy
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 1 }
+		}
+		localization_key = SOV_gko_category_desc_s_text
+	}
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 2 }
+		}
+		localization_key = SOV_gko_category_desc_t_text
+	}
+
+	text = {
+		trigger = {
+			check_variable = { SOV_second_fuhrer_portrait = 3 }
+		}
+		localization_key = SOV_gko_category_desc_b_text
+	}
+}
+
+
 #核心圈名字
 defined_text = {
 	name = getsovgko

@@ -1,0 +1,31 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_gko_Joseph_Stalin"
+		texturefile = "gfx/leaders/GUI/gko_Portrait_Soviet_Joseph_Stalin.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_gko_Leon_Trotsky"
+		texturefile = "gfx/leaders/GUI/gko_Portrait_Leon_Trotsky.dds"
+	}
+
+
+	spriteType = {
+		name = "GFX_portrait_gko_Gregory_Zhukov"
+		texturefile = "gfx/leaders/GUI/gko_Soviet_Gregory_Zhukov.dds"
+	}
+
+    spriteType = {
+		name = "GFX_portrait_gko_Kliment_Voroshilov"
+		texturefile = "gfx/leaders/GUI/gko_Portrait_Soviet_Kliment_Voroshilov.dds"
+	}
+
+    spriteType = {
+		name = "GFX_portrait_gko_lavrenty_beriya"
+		texturefile = "gfx/leaders/GUI/gko_portrait_SOV_lavrenty_beriya.dds"
+	}
+
+    spriteType = {
+		name = "GFX_gko_decision_cat_picture_soviet_comecon"
+		texturefile = "gfx/gko_decision_cat_picture_soviet_comecon.png"
+	}
+}

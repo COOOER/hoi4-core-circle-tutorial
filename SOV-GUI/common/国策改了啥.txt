@@ -1,0 +1,132 @@
+#1.斯大林线
+#country_event = {
+#	id = SOV_gkogui_s.1
+#}
+
+	inlay_window = {
+		id = SOV_second_inner_circle_inlay_window
+		position = {
+			x = 3700
+			y = 1000
+		}
+	}
+
+
+    shortcut = {
+        name = SOV_the_centre_path_shortcut
+        target = SOV_the_centre
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+			OR = {
+				NOT = {
+					has_completed_focus = SOV_the_left_opposition
+				}
+				NOT = {
+					has_completed_focus = SOV_the_right_opposition
+				}
+			}
+        }
+    }
+
+    shortcut = {
+        name = SOV_left_opposition_name_path_shortcut
+        target = SOV_the_left_opposition
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+			OR = {
+				NOT = {
+					has_completed_focus = SOV_the_centre
+				}
+				NOT = {
+					has_completed_focus = SOV_the_right_opposition
+				}
+			}
+        }
+    }
+
+    shortcut = {
+        name = SOV_right_opposition_name_path_shortcut
+        target = SOV_the_right_opposition
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+			OR = {
+				NOT = {
+					has_completed_focus = SOV_the_centre
+				}
+				NOT = {
+					has_completed_focus = SOV_the_left_opposition
+				}
+			}
+        }
+    }
+
+    shortcut = {
+        name = SOV_the_path_of_marxism_leninism_path_shortcut
+        target = SOV_the_path_of_marxism_leninism
+        scroll_wheel_factor = 0.869
+        trigger = {
+			OR = {
+				NOT = {
+					has_completed_focus = SOV_the_path_of_marxism_leninism
+				}
+				NOT = {
+					has_completed_focus = SOV_beaten_but_not_defeated
+				}
+			}
+        }
+    }
+
+    shortcut = {
+        name = SOV_beaten_but_not_defeated_path_shortcut
+        target = SOV_beaten_but_not_defeated
+        scroll_wheel_factor = 0.869
+        trigger = {
+			OR = {
+				NOT = {
+					has_completed_focus = SOV_the_path_of_marxism_leninism
+				}
+				NOT = {
+					has_completed_focus = SOV_beaten_but_not_defeated
+				}
+			}
+        }
+    }
+
+	shortcut = {
+        name = SOV_nkvd_primacy_path_shortcut
+        target = SOV_nkvd_primacy
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+        }
+    }
+
+	shortcut = {
+        name = SOV_the_comintern_path_shortcut
+        target = SOV_the_comintern
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+        }
+    }
+
+	shortcut = {
+        name = SOV_desperate_measures_path_shortcut
+        target = SOV_desperate_measures
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+        }
+    }
+
+	shortcut = {
+        name = SOV_finish_the_five_year_plan_default_path_shortcut
+        target = SOV_finish_the_five_year_plan
+        scroll_wheel_factor = 0.869
+        trigger = {
+			has_completed_focus = SOV_the_path_of_marxism_leninism
+        }
+    }

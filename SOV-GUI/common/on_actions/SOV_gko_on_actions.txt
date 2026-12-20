@@ -12,8 +12,42 @@
 # 编码：脚本必须 UTF-8 无 BOM、LF 换行、Tab 缩进；本文件已按此保存。
 # ============================================================
 on_actions = {
+
+    on_startup = {
+        effect = {
+			SOV = {
+				#顾问都没有
+				set_variable = {
+					SOV_second_ascended_advisor_1_portrait = 0
+				}
+				set_variable = {
+					SOV_second_ascended_advisor_2_portrait = 0
+				}
+				set_variable = {
+					SOV_second_ascended_advisor_3_portrait = 0
+				}
+
+				#领导人没上核心圈。如果你想开局就上，那么都设为1
+				set_variable = {
+					SOV_second_fuhrer_portrait = 0
+				}
+			}
+		}
+	}
+
 	on_daily_SOV = {
 		effect = {
+			if = {
+				limit = {
+					has_completed_focus = SOV_the_centre
+					NOT = {
+						has_global_flag = SOV_skogui_on
+					}
+				}
+				country_event = {
+					id = SOV_gkogui_s.1
+				}
+			}
 
 			# ---------- 前置：内战/政变已经结束（SOV_soviet_civil_war_over 为全局 flag）----------
 			# 本钩子只负责“内战结束后的领袖分流兜底”：内战结束后核心圈领袖可能是斯大林/托洛茨基/布哈林，
@@ -155,7 +189,7 @@ on_actions = {
 				activate_mission = SOV_gko_appoint_voroshilov_decision	#与朱可夫同时下达，进入100天任务
 			}
 
-			# ---------- 贝利亚（顾问ID=3；斯大林线130天偏执度>50 / 托布线PP≥110提前完成，到期失败锁定）----------
+			# ---------- 贝利亚（顾问ID=3；130天内：斯线偏执度>50 / 斯线无偏执度不设门槛 / 托派完成左翼反对派国策 / 布派完成右翼反对派国策，到期失败锁定）----------
 			if = {
 				limit = {
 					has_global_flag = SOV_skogui_on	#核心圈已解锁

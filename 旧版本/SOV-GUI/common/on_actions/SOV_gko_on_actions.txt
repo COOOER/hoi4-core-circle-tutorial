@@ -1,0 +1,190 @@
+# ============================================================
+# SOV GKO 核心圈 · 每日自动判定钩子
+# 作用：苏联打完内战（或政变成功、内战不爆发直接结束）后，
+#       按“当前实际国家领袖”自动把 GKO 核心圈领袖
+#       （SOV_second_fuhrer_portrait 变量 + 对应隐藏民族精神）同步过去，并弹一次就任事件。
+# 挂载：on_daily_SOV 是引擎内置的“按 tag 触发”每日钩子（官方 on_actions/_documentation.md 第10行
+#       明确列出 on_daily_TAG；原版 07_nsb_on_actions.txt:1802 也在用 on_daily_SOV）。
+#       本文件与原版同名 on_daily_SOV 块【自动合并】，只追加 effect，不会覆盖原版偏执度/内战逻辑。
+#       注意：块内作用域天然就是 SOV，不要再套一层 SOV = { }（多套一层反而容易括号错位报 Unexpected token）。
+# 幂等：进入分支立即把 portrait 置为目标槽位（占位），第二天 NOT 条件不成立，事件只弹一次；
+#       即使玩家一直不点事件选项，核心圈精神也已在钩子中静默生效，不会卡住。
+# 编码：脚本必须 UTF-8 无 BOM、LF 换行、Tab 缩进；本文件已按此保存。
+# ============================================================
+on_actions = {
+	on_daily_SOV = {
+		effect = {
+
+			# ---------- 前置：内战/政变已经结束（SOV_soviet_civil_war_over 为全局 flag）----------
+			# 本钩子只负责“内战结束后的领袖分流兜底”：内战结束后核心圈领袖可能是斯大林/托洛茨基/布哈林，
+			# 按当前实际领袖同步精神、立绘、面板开关，并弹一次对应就任事件。
+			# 原版写入点：SOV_coup_detat 政变成功分支、07_nsb_on_actions.txt 内战结束 on_action（:490）。
+			# 斯大林“中间派”主线若不打内战，不会有本 flag：那条线由 SOV_the_centre 国策里的
+			# country_event = SOV_gkogui_s.1 直接触发（事件选项已含 add_ideas/set portrait/set SOV_skogui_on），
+			# 与本钩子靠 portrait 变量幂等，不会重复弹窗。
+			if = {
+				limit = {
+					has_global_flag = SOV_soviet_civil_war_over
+				}
+
+				# ============================================================
+				# 分支一：托洛茨基（portrait = 2，精神 SOV_second_fuhrer_trait_t）
+				# 若想强制“完成托派路线国策才触发”，把下面注释的 has_completed_focus 行取消注释即可。
+				# 可选国策：SOV_the_permanent_revolution=永久革命(托派终极)
+				#           SOV_left_opposition_coup=左派反对派政变；SOV_committee_in_exile=流亡委员会
+				# ============================================================
+				if = {
+					limit = {
+						SOV_lev_trotsky = { is_country_leader = yes }
+						#has_completed_focus = SOV_the_permanent_revolution
+						NOT = { check_variable = { SOV_second_fuhrer_portrait = 2 } } #当前不是托洛茨基槽位才执行（幂等）
+					}
+					# 先清掉另外两个领袖精神，避免叠加（remove_ideas 对不存在的精神也安全，不会报错）
+					remove_ideas = SOV_second_fuhrer_trait
+					remove_ideas = SOV_second_fuhrer_trait_b
+					# 置位核心圈总开关（决议分类 + focus_inlay 面板都靠它 visible，必须与事件选项一致）
+					set_global_flag = SOV_skogui_on
+					# 静默同步：先加托派精神、占住 portrait=2，保证下面事件只弹一次
+					add_ideas = SOV_second_fuhrer_trait_t
+					set_variable = { SOV_second_fuhrer_portrait = 2 }
+					# 弹就任剧情事件（事件选项里的 add_ideas/set_variable 保留，重复执行也幂等无害）
+					country_event = { id = SOV_gkogui_t.1 days = 1 }
+				}
+
+				# ============================================================
+				# 分支二：布哈林（portrait = 3，精神 SOV_second_fuhrer_trait_b）
+				# 和平上台路径：SOV_coup_detat 成功 → NSB_soviet_communist_civil_war.002 选项 a 选布哈林。
+				# 若想强制“完成布派路线国策才触发”，取消下面 has_completed_focus 注释。
+				# 可选国策：SOV_back_to_the_nep=回到新经济政策；SOV_the_right_opposition=右派反对派(路线入口)
+				# ============================================================
+				else_if = {
+					limit = {
+						SOV_nikolay_bukharin = { is_country_leader = yes }
+						#has_completed_focus = SOV_back_to_the_nep
+						NOT = { check_variable = { SOV_second_fuhrer_portrait = 3 } } #当前不是布哈林槽位才执行（幂等）
+					}
+					remove_ideas = SOV_second_fuhrer_trait
+					remove_ideas = SOV_second_fuhrer_trait_t
+					# 置位核心圈总开关（决议分类 + focus_inlay 面板都靠它 visible，必须与事件选项一致）
+					set_global_flag = SOV_skogui_on
+					# 静默同步：先加布派精神、占住 portrait=3，保证下面事件只弹一次
+					add_ideas = SOV_second_fuhrer_trait_b
+					set_variable = { SOV_second_fuhrer_portrait = 3 }
+					# 弹就任剧情事件（即你要的 SOV_gkogui_b.1）
+					country_event = { id = SOV_gkogui_b.1 days = 1 }
+				}
+
+				# ============================================================
+				# 分支三：斯大林（portrait = 1，精神 SOV_second_fuhrer_trait）
+				# 用途：内战/政变结束后，若核心圈领袖仍是斯大林（或领袖回到斯大林），自动切回主线 GKO。
+				# 注意：无内战的中间派主线由 SOV_the_centre 国策弹 s.1，本分支只做内战结束后的兜底，勿删。
+				# 斯大林 character token 为 SOV_iosif_stalin（原版国策 2135 行在用）。
+				# ============================================================
+				else_if = {
+					limit = {
+						SOV_iosif_stalin = { is_country_leader = yes }
+						NOT = { check_variable = { SOV_second_fuhrer_portrait = 1 } } #当前不是斯大林槽位才执行（幂等）
+					}
+					remove_ideas = SOV_second_fuhrer_trait_t
+					remove_ideas = SOV_second_fuhrer_trait_b
+					# 置位核心圈总开关（决议分类 + focus_inlay 面板都靠它 visible，必须与事件选项一致）
+					set_global_flag = SOV_skogui_on
+					# 静默同步：先加斯大林精神、占住 portrait=1
+					add_ideas = SOV_second_fuhrer_trait
+					set_variable = { SOV_second_fuhrer_portrait = 1 }
+					country_event = { id = SOV_gkogui_s.1 days = 1 }
+				}
+			}
+
+			# ============================================================
+			# 【三顾问任命任务 · 核心圈解锁即同时自动激活（mission 任务形态，并行互不互斥）】
+			# 核心圈总开关 SOV_skogui_on 一旦置位（无论斯大林无内战主线，还是内战/政变后的托/布/斯线），
+			# 下面三个 if 在同一个每日钩子块里同时 activate_mission，各自独立倒计时/判定：
+			#   朱可夫=120天到期 PP>100 考核；伏罗希洛夫=100天内陆军经验≥10 提前完成；贝利亚=130天内
+			#   斯大林线偏执度>50 / 托布线 PP≥110 提前完成；到期未达标均失败并永久锁定。
+			# 每个任务都是非可选 mission（不写 selectable_mission），玩家无法手动取消；伏/贝的“提前完成”是条件达标自动完成。
+			# 各自幂等（动态槽位，不看固定槽号）：三槽无自己的顾问ID + 至少一个空槽(=0) +
+			#   NOT has_active_mission（任务进行中不重复激活；mission 用 has_active_mission，不是 has_decision）+
+			#   NOT has_country_flag=对应 failed 标记（失败永久锁定，不再激活）。
+			# 注意：activate_mission 为脚本激活，不扣资源（mission 不写 cost）；扣 PP/陆军经验/偏执度都在各任务完成事件的选项里。
+			# ============================================================
+			if = {
+				limit = {
+					has_global_flag = SOV_skogui_on	#核心圈已解锁
+					# 朱可夫尚未任命：三个槽里都没有值=1（1=朱可夫顾问ID）。动态槽位下朱可夫可能进任意槽，不能只看槽1，否则槽1被占时任务永不激活、或成功后重复激活。
+					NOT = {
+						OR = {
+							check_variable = { SOV_second_ascended_advisor_1_portrait = 1 }
+							check_variable = { SOV_second_ascended_advisor_2_portrait = 1 }
+							check_variable = { SOV_second_ascended_advisor_3_portrait = 1 }
+						}
+					}
+					# 至少还有一个空槽（变量=0）可放朱可夫；三槽皆满则无槽可放，不激活
+					OR = {
+						check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+						check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+						check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+					}
+					NOT = { has_active_mission = SOV_gko_appoint_zhukov_decision }	#朱可夫任务未在进行（防止重复激活）
+					NOT = { has_country_flag = SOV_gko_zhukov_failed }	#考核失败已永久锁定，不再自动激活
+				}
+				activate_mission = SOV_gko_appoint_zhukov_decision	#自动下达任务，进入120天倒计时（玩家不可取消）
+			}
+
+			# ---------- 伏罗希洛夫（顾问ID=2；100天内陆军经验≥10提前完成，到期失败锁定）----------
+			if = {
+				limit = {
+					has_global_flag = SOV_skogui_on	#核心圈已解锁
+					# 伏罗希洛夫尚未任命：三槽都没有值=2
+					NOT = {
+						OR = {
+							check_variable = { SOV_second_ascended_advisor_1_portrait = 2 }
+							check_variable = { SOV_second_ascended_advisor_2_portrait = 2 }
+							check_variable = { SOV_second_ascended_advisor_3_portrait = 2 }
+						}
+					}
+					# 至少一个空槽（=0）
+					OR = {
+						check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+						check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+						check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+					}
+					NOT = { has_active_mission = SOV_gko_appoint_voroshilov_decision }	#任务未在进行
+					NOT = { has_country_flag = SOV_gko_voroshilov_failed }	#失败已永久锁定
+				}
+				activate_mission = SOV_gko_appoint_voroshilov_decision	#与朱可夫同时下达，进入100天任务
+			}
+
+			# ---------- 贝利亚（顾问ID=3；斯大林线130天偏执度>50 / 托布线PP≥110提前完成，到期失败锁定）----------
+			if = {
+				limit = {
+					has_global_flag = SOV_skogui_on	#核心圈已解锁
+					# 贝利亚尚未任命：三槽都没有值=3
+					NOT = {
+						OR = {
+							check_variable = { SOV_second_ascended_advisor_1_portrait = 3 }
+							check_variable = { SOV_second_ascended_advisor_2_portrait = 3 }
+							check_variable = { SOV_second_ascended_advisor_3_portrait = 3 }
+						}
+					}
+					# 至少一个空槽（=0）
+					OR = {
+						check_variable = { SOV_second_ascended_advisor_1_portrait = 0 }
+						check_variable = { SOV_second_ascended_advisor_2_portrait = 0 }
+						check_variable = { SOV_second_ascended_advisor_3_portrait = 0 }
+					}
+					NOT = { has_active_mission = SOV_gko_appoint_beriya_decision }	#任务未在进行
+					NOT = { has_country_flag = SOV_gko_beriya_failed }	#失败已永久锁定
+				}
+				activate_mission = SOV_gko_appoint_beriya_decision	#与朱可夫、伏罗希洛夫同时下达，进入130天任务
+			}
+		}
+	}
+}
+# ============================================================
+# 【可选】一次性模式：只在“首次满足条件”时切换，之后不再随领袖变动
+# 做法：在上面每个分支的 limit 里再加一行  NOT = { has_country_flag = SOV_gko_trotsky_applied }
+#       并在该分支效果末尾加  set_country_flag = SOV_gko_trotsky_applied
+# 布哈林同理用 SOV_gko_bukharin_applied，斯大林用 SOV_gko_stalin_applied。
+# 这样即使以后领袖更换，钩子也不会再自动覆盖你在 GKO 界面里的手动选择。
+# ============================================================

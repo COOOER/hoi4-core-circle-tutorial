@@ -1,0 +1,112 @@
+ideas = {
+	hidden_ideas = {
+
+		# ===== 顾问特质一 · 朱可夫「胜利元帅」：陆军进攻 / 突击 / 计划 =====
+		# 定位：进攻型陆军顾问，只堆“打出去”的属性，不与伏罗希洛夫的防御重复。
+		# 想加强就把各 0.10 上调到 0.15；想削弱就下调到 0.05，单项建议不超过 0.15。
+		SOV_second_advisor_1_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon #TODO:替换为朱可夫顾问图标 GFX
+			modifier = {
+				army_attack_factor = 0.10 #陆军攻击 +10%
+				army_org_factor = 0.05 #陆军组织度 +10%
+				planning_speed = 0.10 #作战计划速度 +10%
+				max_planning = 0.07 #最大计划加成 +10%
+				mass_assault_mastery_gain_factor = 0.10 #大规模突击精通获取 +10%（NSB陆军精通系统，不用可删此行）
+			}
+		}
+
+		# ===== 顾问特质二 · 伏罗希洛夫「骑兵元帅」：陆军防御 / 堑壕 / 增援 / 动员 =====
+		# 定位：防守与动员型顾问，对应老近卫军、骑兵元帅、国防人民委员的守势底色。
+		# max_dig_in 是固定值（堑壕等级），+1 约等于多一级堑壕，建议保持 1~2，不要给太大。
+		SOV_second_advisor_2_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon #TODO:替换为伏罗希洛夫顾问图标 GFX
+			modifier = {
+				army_defence_factor = 0.04 #陆军防御 +10%
+				max_dig_in = 1 #最大堑壕等级 +1
+				land_reinforce_rate = 0.05 #步兵增援速度 +10%
+				experience_gain_army_factor = 0.10 #陆军经验获取 +10%
+			}
+		}
+
+		# ===== 顾问特质三 · 贝利亚「内务人民委员」：情报 / 反间谍 / 稳定 / 占领区控制 =====
+		# 定位：内政与情报型顾问，数值对标原版 head_of_the_nkvd_beriya_initial。
+		# 稳定度为正（恐怖统治下的高压稳定），抵抗增长为负（压制占领区游击）。
+		SOV_second_advisor_3_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon #TODO:替换为贝利亚顾问图标 GFX
+			modifier = {
+				enemy_operative_detection_chance = 0.10 #敌方特工侦测概率 +10%
+				enemy_operative_capture_chance_factor = 0.15 #捕获敌方特工概率 +15%
+				intel_network_gain_factor = 0.10 #情报网建立速度 +10%
+				stability_factor = 0.05 #稳定度 +5%
+				resistance_growth = -0.10 #占领区抵抗增长 -10%
+				political_power_factor = 0.05 #政治点数获取 +5%
+			}
+		}
+
+		# ===== 领袖特质 · 斯大林「钢铁统帅」：战时全局统帅（主线，无明显代价）=====
+		# 定位：国家领袖级综合修正，幅度刻意压在 5%~10%，靠与三顾问叠加形成“战时内阁”体系。
+		# 这是斯大林线的领袖精神；切换到托洛茨基/布哈林时必须 remove_idea 本精神再 add 对应 _t/_b。
+		SOV_second_fuhrer_trait = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon #TODO:替换为斯大林领袖图标 GFX
+			modifier = {
+				war_support_factor = 0.10 #战争支持度 +10%
+				army_attack_factor = 0.05 #陆军攻击 +5%（与朱可夫叠加后约 +15%）
+				army_defence_factor = 0.05 #陆军防御 +5%（与伏罗希洛夫叠加后约 +15%）
+				max_command_power = 20 #最大指挥点 +20
+			}
+		}
+
+		# ===== 领袖特质 · 托洛茨基「永久革命」：世界革命 / 进攻输出 / 红军统帅（带激进代价）=====
+		# 定位：进攻与革命输出型领袖，对标原版 permanent_revolutionary 与 pc_military_naval_affairs。
+		# 代价：政治点数 -5%、政党支持度稳定 -5%（激进路线的内部摩擦），用进攻性收益补偿。
+		# justify_war_goal_time 为负=制造战争目标更快（原版好战特质用 -0.5），这里取 -0.10 较温和。
+		SOV_second_fuhrer_trait_t = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon #TODO:替换为托洛茨基领袖图标 GFX
+			modifier = {
+				war_support_factor = 0.10 #战争支持度 +10%
+				max_command_power = 30 #最大指挥点 +30（红军缔造者，对标原版永久革命）
+				army_org_factor = 0.05 #陆军组织度 +5%
+				subversive_activites_upkeep = -0.25 #颠覆活动维护费用 -25%（输出世界革命）
+				justify_war_goal_time = -0.10 #制造战争目标时间 -10%（更快发动革命战争）
+				political_power_factor = -0.05 #政治点数获取 -5%（激进路线消耗政治资本）
+				party_popularity_stability_factor = -0.05 #政党支持度对稳定的影响 -5%（内部摩擦）
+			}
+		}
+
+		# ===== 领袖特质 · 布哈林「农民的保护者」：经济 / 民生 / 稳定（带战时工业代价）=====
+		# 定位：温和经济派领袖，对标原版 defender_of_the_peasantry 与 economy_reformer。
+		# 代价：军工厂产能 -5%、战争支持度 -5%（优先民生与农业，战时动员偏弱），形成路线取舍。
+		# consumer_goods_factor 为负=消费品工厂需求下降，等于腾出工厂，是正面；勿改成正数。
+		SOV_second_fuhrer_trait_b = {
+			removal_cost = -1
+			allowed = { always = yes }
+			allowed_civil_war = { always = yes }
+			picture = PLACEHOLDER_idea_icon #TODO:替换为布哈林领袖图标 GFX
+			modifier = {
+				stability_factor = 0.10 #稳定度 +10%
+				political_power_factor = 0.10 #政治点数获取 +10%
+				consumer_goods_factor = -0.17 #消费品需求 -10%（新经济政策/民生优先）
+				production_speed_buildings_factor = 0.13 #建筑建造速度 +10%
+				research_speed_factor = 0.05 #科研速度 +5%
+				industrial_capacity_factory = -0.15 #军工厂产能 -5%（重农轻工、战时工业短板）
+				war_support_factor = -0.10 #战争支持度 -5%（温和派厌战）
+			}
+		}
+
+	}
+}

@@ -1,0 +1,71 @@
+SOV_second_inner_circle_inlay_window = {	#核心圈的id，国策内定义需要写
+	window_name = SOV_second_inner_circle_ui_window	#gui的id
+	internal = yes	#在国策里
+	visible = {
+		#always = yes	#核心圈可见，如果不想有什么条件解锁，那么始终为真
+		has_global_flag = SOV_skogui_on
+	}
+	scripted_images = {
+		# 领袖肖像
+		SOV_second_fuhrer_portrait = {
+			GFX_blank_leader_portrait = { check_variable = { SOV_second_fuhrer_portrait = 0 } }	#空白，不是圆形立绘的话需要使用
+			GFX_portrait_gko_Joseph_Stalin = { check_variable = { SOV_second_fuhrer_portrait = 1 } }	#斯大林
+			GFX_portrait_gko_Leon_Trotsky = { check_variable = { SOV_second_fuhrer_portrait = 2 } }	#托洛茨基
+			GFX_portrait_SOV_nikolay_bukharin = { check_variable = { SOV_second_fuhrer_portrait = 3 } }	#布哈林
+			#如果你想领袖的位置也可能有别人上，那么按照下方的写法立绘GFX = { check_variable = { SOV_second_fuhrer_portrait = 2 } }
+		}
+
+		#原版已有资源：
+		#GFX_ascended_advisors_frame
+		#GFX_ascended_advisors_unappointed_frame
+		#GFX_blank_leader_portrait
+
+		# ===== 顾问 1 肖像（固定人物 1 占位） =====
+		SOV_second_ascended_advisor_1_portrait = {
+			#GFX_DEGUI_ozmatu = yes #如果想直接上人物，可以用定义好的立绘gfx = yes
+			GFX_blank_leader_portrait = { check_variable = { SOV_second_ascended_advisor_1_portrait = 0 } }	#空白
+			GFX_portrait_gko_Gregory_Zhukov = { check_variable = { SOV_second_ascended_advisor_1_portrait = 1 } } #朱可夫
+			GFX_portrait_gko_Kliment_Voroshilov = { check_variable = { SOV_second_ascended_advisor_1_portrait = 2 } }	#伏罗希洛夫
+			GFX_portrait_gko_lavrenty_beriya = { check_variable = { SOV_second_ascended_advisor_1_portrait = 3 } } #贝利亚
+		}
+
+		# ===== 顾问 2 肖像（固定人物 2 占位） =====
+		SOV_second_ascended_advisor_2_portrait = {
+			GFX_blank_leader_portrait = { check_variable = { SOV_second_ascended_advisor_2_portrait = 0 } }	#空白
+			GFX_portrait_gko_Gregory_Zhukov = { check_variable = { SOV_second_ascended_advisor_2_portrait = 1 } } #朱可夫
+			GFX_portrait_gko_Kliment_Voroshilov = { check_variable = { SOV_second_ascended_advisor_2_portrait = 2 } }	#伏罗希洛夫
+			GFX_portrait_gko_lavrenty_beriya = { check_variable = { SOV_second_ascended_advisor_2_portrait = 3 } } #贝利亚
+		}
+
+		# ===== 顾问 3 肖像（固定人物 3 占位） =====
+		SOV_second_ascended_advisor_3_portrait = {
+			GFX_blank_leader_portrait = { check_variable = { SOV_second_ascended_advisor_3_portrait = 0 } }	#空白
+			GFX_portrait_gko_Gregory_Zhukov = { check_variable = { SOV_second_ascended_advisor_3_portrait = 1 } } #朱可夫
+			GFX_portrait_gko_Kliment_Voroshilov = { check_variable = { SOV_second_ascended_advisor_3_portrait = 2 } }	#伏罗希洛夫
+			GFX_portrait_gko_lavrenty_beriya = { check_variable = { SOV_second_ascended_advisor_3_portrait = 3 } } #贝利亚
+		}
+
+		SOV_second_fuhrer_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { SOV_second_fuhrer_portrait = 0 compare = not_equals } }	#不是0或大于0，开启领导人的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用领袖的边框
+		}
+
+		# ===== 顾问 1 框架（固定已任命框） =====
+		SOV_second_ascended_advisor_1_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { SOV_second_ascended_advisor_1_portrait = 0 compare = not_equals } }	#不是0或大于0，开启顾问的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用顾问的边框
+		}
+
+		# ===== 顾问 2 框架 =====
+		SOV_second_ascended_advisor_2_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { SOV_second_ascended_advisor_2_portrait = 0 compare = not_equals } }	#不是0或大于0，开启顾问的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用顾问的边框
+		}
+
+		# ===== 顾问 3 框架 =====
+		SOV_second_ascended_advisor_3_frame = {
+			GFX_ascended_advisors_frame = { check_variable = { SOV_second_ascended_advisor_3_portrait = 0 compare = not_equals } }	#不是0或大于0，开启顾问的边框
+			GFX_ascended_advisors_unappointed_frame = yes	#未启用顾问的边框
+		}
+	}
+}
