@@ -1,0 +1,21 @@
+苏联国防委员会（GKO）GUI —— 更新说明
+版本：v1.1.0
+发布日期：2026-12-21
+支持版本：Hearts of Iron IV 1.20.*
+
+【本次修复 / 调整】
+1. 修正“国防工业人民委员部”自动任务的奖励错配：改为发放国防工业动态修正符，移除原先误带的机械工程部门科技加成与工厂奖励。
+2. 修正 6 处非法脚本写法：
+   · 陆军经验判定触发器：army_experience > N → has_army_experience > N
+   · 加减陆军经验效果：add_army_experience = N → army_experience = N
+   消除 error.log 中的 Unknown trigger / Unknown effect 记录。
+3. 补齐三组顾问（朱可夫、伏罗希洛夫、贝利亚）任务型决议与自动国策考核链的中文名称与描述。
+4. 补全托洛茨基线（革命军事委员会）、布哈林线（劳动与国防委员会）两条委员会分类描述。
+5. 其余自动国策任务奖励、提示文本与本体国策逐项核对对齐。
+
+【安装】
+将压缩包内全部文件解压到 Hearts of Iron IV/mod/SOV GUI/ 目录（与 descriptor.mod 同级），在启动器勾选启用。
+
+【说明】
+· 被任务链跳过的国策不补发其本体奖励；考核未达标时国策照常完成，但不发放奖励，作为一次考核落空。
+· 门槛数值与倒计时天数以 common/decisions/SOV_gko_decisions.txt 内注释为准。

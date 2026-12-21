@@ -175,7 +175,7 @@ SOV_gko_category = {
 
 	# ============================================================
 	# 【任务型决议 · 顾问二】伏罗希洛夫「骑兵元帅」→ 不可取消 mission，核心圈解锁即与朱可夫/贝利亚同时激活
-	# 完成方式：100 天内陆军经验≥10（army_experience > 9，整数即≥10）→ available 满足，任务提前自动完成（complete_effect）；
+	# 完成方式：100 天内陆军经验≥10（has_army_experience > 9，整数即≥10）→ available 满足，任务提前自动完成（complete_effect）；
 	#           若 100 天到期仍未达标 → timeout_effect 失败，置 SOV_gko_voroshilov_failed 永久锁定（钩子不再激活）。
 	# 任命（动态找空槽写顾问ID=2 + 伏罗希洛夫精神 + 满员检查）在 complete_effect 立即执行；
 	# 扣 10 点陆军经验放在完成事件 SOV_gko_voroshilov.1 的选项里（玩家确认时扣除，因门槛≥10不会扣负）。
@@ -191,7 +191,7 @@ SOV_gko_category = {
 
 		# 提前完成条件：陆军经验≥10。满足时 mission 自动完成并执行 complete_effect（无需玩家点击）
 		available = {
-			army_experience > 9
+			has_army_experience > 9
 		}
 
 		# 不自动出现在决议列表：由每日钩子 activate_mission 激活（与朱可夫、贝利亚同时下达）
@@ -555,7 +555,7 @@ SOV_gko_category = {
 			}
 			if = {
 				limit = {
-					army_experience > 10	#陆军经验严格大于 10；想改门槛改这里
+					has_army_experience > 10	#陆军经验严格大于 10；想改门槛改这里
 				}
 				hidden_effect = {
 					add_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
@@ -603,7 +603,7 @@ SOV_gko_category = {
 			}
 			if = {
 				limit = {
-					army_experience > 5	#陆军经验严格大于 5；想改门槛改这里
+					has_army_experience > 5	#陆军经验严格大于 5；想改门槛改这里
 				}
 				custom_effect_tooltip = modify_the_red_army_tt
 				add_to_variable = { SOV_the_red_army_mobilization_speed = 0.05 tooltip = mobilization_speed_tt}
@@ -655,7 +655,7 @@ SOV_gko_category = {
 			}
 			if = {
 				limit = {
-					army_experience > 5	#陆军经验严格大于 5；想改门槛改这里
+					has_army_experience > 5	#陆军经验严格大于 5；想改门槛改这里
 				}
 				add_to_variable = { SOV_defense_industry_production_speed_coastal_bunker_factor = 0.05 }
 				add_to_variable = { SOV_defense_industry_production_speed_bunker_factor = 0.05 }
@@ -1584,7 +1584,7 @@ SOV_gko_category = {
 						is_controlled_by = ROOT
 					}
 				}
-				add_army_experience = 15
+				army_experience = 15
 				219 = {
 					custom_effect_tooltip = SOV_defense_of_moscow_forts
 					hidden_effect = {

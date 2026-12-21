@@ -222,7 +222,7 @@ country_event = {
 			base = 100
 		}
 		# 完成代价：扣除10陆军经验（可改；若想改成不扣，删除本行即可）
-		add_army_experience = -10
+		army_experience = -10
 		country_event = { id = SOV_gko_auto_focus.02 days = 20 }
 	}
 }
