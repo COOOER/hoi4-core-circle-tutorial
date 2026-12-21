@@ -237,13 +237,17 @@ SOV_gko_category = {
 					set_country_flag = SOV_gko_advisor_over
 				}
 			}
-			country_event = { id = SOV_gko_voroshilov.1 hours = 1 }	#完成事件：选项里扣10陆军经验
+			hidden_effect = {
+				country_event = { id = SOV_gko_voroshilov.1 hours = 1 }	#完成事件：选项里扣10陆军经验
+			}
 		}
 
 		# ===== 100 天到期仍未满足 available（陆军经验不足10）：失败并永久锁定 =====
 		timeout_effect = {
 			set_country_flag = SOV_gko_voroshilov_failed	#失败标记：钩子不再激活，伏罗希洛夫无法再经此任务就任
-			country_event = { id = SOV_gko_voroshilov.2 hours = 1 }	#失败事件（无额外惩罚）
+			hidden_effect = {
+				country_event = { id = SOV_gko_voroshilov.2 hours = 1 }	#失败事件（无额外惩罚）
+			}
 		}
 	}
 
@@ -273,7 +277,7 @@ SOV_gko_category = {
 				AND = {
 					check_variable = { SOV_second_fuhrer_portrait = 1 }
 					has_country_flag = SOV_paranoia_system_active_flag
-					check_variable = { SOV_paranoia > 20 }
+					check_variable = { SOV_paranoia > 9 }
 				}
 				# ② 斯大林线，但偏执度系统未启动/已移除（无 flag，SOV_paranoia 恒为0）：不另设门槛，领袖为斯大林即满足（不再用政治点兜底）
 				#AND = {
@@ -336,7 +340,9 @@ SOV_gko_category = {
 					set_country_flag = SOV_gko_advisor_over
 				}
 			}
-			country_event = { id = SOV_gko_beriya.1 hours = 1 }	#完成事件：选项里按路线扣30偏执度或110PP
+			hidden_effect = {
+				country_event = { id = SOV_gko_beriya.1 hours = 1 }	#完成事件：选项里按路线扣30偏执度或110PP
+			}
 		}
 
 		# ===== 130 天到期仍未满足 available：失败并永久锁定 =====
@@ -549,51 +555,12 @@ SOV_gko_category = {
 			}
 			if = {
 				limit = {
-					army_experience > 25	#陆军经验严格大于 25；想改门槛改这里
+					army_experience > 10	#陆军经验严格大于 10；想改门槛改这里
 				}
-				add_to_variable = { SOV_defense_industry_production_factory_max_efficiency_factor = 0.05 }
-				add_to_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = -0.05 }
-				custom_effect_tooltip = SOV_pc_of_mechanical_engineering_ns_tt
-
-				if = { #DEFAULT COMMIE
-					limit = {
-						has_government = communism
-					}
-					add_tech_bonus = {
-						name = SOV_pc_of_mechanical_engineering_name_default
-						bonus = 1
-						uses = 2
-						category = motorized_equipment
-						category = infantry_weapons
-					}
+				hidden_effect = {
+					add_dynamic_modifier = { modifier = SOV_defense_industry_dynamic_modifier }
 				}
-				else = { #ALT IDEOLOGY
-					add_tech_bonus = {
-						name = SOV_pc_of_mechanical_engineering_name_alt
-						bonus = 1
-						uses = 2
-						category = motorized_equipment
-						category = infantry_weapons
-					}
-				}
-
-				219 = {
-					if = {
-						limit = {
-							free_building_slots = {
-								building = arms_factory
-								size > 0
-								include_locked = yes
-							}
-						}
-						add_extra_state_shared_building_slots = 2
-						add_building_construction = {
-							type = arms_factory
-							level = 2
-							instant_build = yes
-						}
-					}
-				}
+				custom_effect_tooltip = SOV_found_the_pcdi_ns_tt
 				hidden_effect = {
 					country_event = {
 						id = SOV_gko_auto_focus.02
